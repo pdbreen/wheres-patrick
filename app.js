@@ -452,7 +452,7 @@ try {
     // below (all stops there render as visited) and load the next trip.
     const CURRENT_TRIP_STOPS = [
       { name: "Boston, Massachusetts", detail: "Sat · Nov 28 — the trip begins: fly Boston to Ft Lauderdale (B6 69, 10:10 AM → 1:40 PM)", lat: 42.3601, lng: -71.0589, status: "been" },
-      { name: "Ft Lauderdale, Florida", detail: "Sat · Nov 28 — arrive and overnight at Bahia Mar; board Adventure of the Seas Sun · Nov 29", lat: 26.0919, lng: -80.1143, status: "today" },
+      { name: "Ft Lauderdale, Florida", detail: "Sun · Nov 29 — board Adventure of the Seas in Ft Lauderdale for the first December Caribbean cruise", lat: 26.0919, lng: -80.1143, status: "today" },
       { name: "Nassau, Bahamas", detail: "Mon · Nov 30 — a beach-club day on Paradise Island", lat: 25.048, lng: -77.3554, status: "going" },
       { name: "Samaná, Dominican Republic", detail: "Wed · Dec 2 — a beach and snorkeling day in Samaná", lat: 19.2056, lng: -69.3367, status: "going" },
       { name: "Puerto Plata, Dominican Republic", detail: "Thu · Dec 3 — a beach-club day in Puerto Plata", lat: 19.7935, lng: -70.6871, status: "going" },
