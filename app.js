@@ -2088,7 +2088,8 @@ try {
         { trip: "alaska-panama-canal", match: ["Anthem of the Seas", "Northbound"], points: 910, note: "", sailing: "Anthem of the Seas, Alaska Northbound, Sep 3–10, 2027" },
         { trip: "alaska-panama-canal", match: ["Serenade of the Seas", "Panama Canal"], points: 980, note: "", sailing: "Serenade of the Seas, Panama Canal, Oct 7–22, 2027" },
         { trip: "legend-vision", match: ["Legend of the Seas", "8nt Southern Caribbean"], points: 1050, note: "also free cruise #2", sailing: "Legend of the Seas, Caribbean, Jan 8–16, 2028" },
-        { trip: "japan", match: ["Voyager of the Seas", "Yokohama → Seattle"], points: 1120, note: "", sailing: "Voyager of the Seas, Tokyo–Seattle, Apr 13–29, 2028" }
+        { trip: "japan", match: ["Spectrum of the Seas", "Shanghai → Yokohama"], points: 1120, note: "", sailing: "Spectrum of the Seas, Shanghai → Yokohama, Mar 15–23, 2028" },
+        { trip: "japan", match: ["Voyager of the Seas", "Yokohama → Seattle"], points: 1190, note: "", sailing: "Voyager of the Seas, Tokyo–Seattle, Apr 13–29, 2028" }
       ];
       function crystalFor(tripKey, bookingText) {
         for (var i = 0; i < CRYSTAL_BLOCK_SAILINGS.length; i++) {
