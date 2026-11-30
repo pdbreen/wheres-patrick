@@ -72,6 +72,10 @@ try {
       "Oranjestad": "assets/hero-oranjestad.jpg",
       "Willemstad": "assets/hero-willemstad.jpg",
       "Cozumel": "assets/hero-cozumel.jpg",
+      "Estero": "assets/hero-estero.jpg",
+      "St Petersburg": "assets/hero-st-petersburg.jpg",
+      "St. Petersburg": "assets/hero-st-petersburg.jpg",
+      "Saint Petersburg": "assets/hero-st-petersburg.jpg",
       "Puerto Costa Maya": "assets/hero-costa-maya.jpg",
       "Costa Maya": "assets/hero-costa-maya.jpg"
     };
@@ -102,6 +106,8 @@ try {
       "Oranjestad, Aruba": "assets/hero-oranjestad.jpg",
       "Willemstad, Curaçao": "assets/hero-willemstad.jpg",
       "Cozumel, Mexico": "assets/hero-cozumel.jpg",
+      "Estero, Florida": "assets/hero-estero.jpg",
+      "St Petersburg, Florida": "assets/hero-st-petersburg.jpg",
       "Puerto Costa Maya, Mexico": "assets/hero-costa-maya.jpg"
     };
     const PLAN_HEROES = {
@@ -143,7 +149,9 @@ try {
       "assets/hero-oranjestad.jpg": { text: "Photo: Martin Falbisoner, CC BY-SA 4.0 (Plaza Daniel Leo, Oranjestad)", url: "https://commons.wikimedia.org/wiki/File:Plaza_Daniel_Leo,_Oranjestad,_Aruba_-_February_2020.jpg" },
       "assets/hero-willemstad.jpg": { text: "Photo: Martin Falbisoner, CC BY-SA 4.0 (Handelskade, Willemstad)", url: "https://commons.wikimedia.org/wiki/File:Facades_of_Handelskade,_Willemstad,_Cura%C3%A7ao_-_February_2020.jpg" },
       "assets/hero-cozumel.jpg": { text: "Photo: Ken Thomas, public domain — Punta Sur, Cozumel", url: "https://commons.wikimedia.org/wiki/File:Cozumel_Punta_Sur_View-27527.jpg" },
-      "assets/hero-costa-maya.jpg": { text: "Photo: Juan Ortega, CC BY 3.0 (BlueKay Beach, Mahahual)", url: "https://commons.wikimedia.org/wiki/File:BlueKay_Beach_en_Mahahual,_Mexico_(http-www.bluekaymahahual.com)_-_panoramio_(2).jpg" }
+      "assets/hero-costa-maya.jpg": { text: "Photo: Juan Ortega, CC BY 3.0 (BlueKay Beach, Mahahual)", url: "https://commons.wikimedia.org/wiki/File:BlueKay_Beach_en_Mahahual,_Mexico_(http-www.bluekaymahahual.com)_-_panoramio_(2).jpg" },
+      "assets/hero-estero.jpg": { text: "Photo: Dominic Sherony, CC BY-SA 2.0 (Estero Bay)", url: "https://commons.wikimedia.org/wiki/File:Estero_Bay_(3483391775).jpg" },
+      "assets/hero-st-petersburg.jpg": { text: "Photo: Andrew Heneen, CC BY 4.0 (the St Petersburg skyline at sunrise)", url: "https://commons.wikimedia.org/wiki/File:St._Petersburg_Florida_skyline_at_sunrise_1.jpg" }
     };
 
     (function () {
@@ -464,8 +472,10 @@ try {
       { name: "Cozumel, Mexico", detail: "Tue · Dec 15 — Cozumel, Mexico", lat: 20.5103, lng: -86.9493, status: "going" },
       { name: "Puerto Costa Maya, Mexico", detail: "Wed · Dec 16 — Puerto Costa Maya, Mexico", lat: 18.7328, lng: -87.6915, status: "going" },
       { name: "Nassau, Bahamas", detail: "Fri · Dec 18 — Nassau, Bahamas", lat: 25.048, lng: -77.3554, status: "going" },
-      { name: "Ft Lauderdale, Florida", detail: "Sat · Dec 19 — disembark in Ft Lauderdale", lat: 26.0919, lng: -80.1143, status: "going" },
-      { name: "Boston, Massachusetts", detail: "Sat · Dec 19 — fly home to Boston", lat: 42.3601, lng: -71.0589, status: "going" }
+      { name: "Ft Lauderdale, Florida", detail: "Sat · Dec 19 — disembark in Ft Lauderdale; drive to Estero", lat: 26.0919, lng: -80.1143, status: "going" },
+      { name: "Estero, Florida", detail: "Sat–Sun · Dec 19–20 — staying with a friend in Estero", lat: 26.4381, lng: -81.8068, status: "going" },
+      { name: "St Petersburg, Florida", detail: "Mon–Tue · Dec 21–22 — staying with family in St Petersburg", lat: 27.7676, lng: -82.6403, status: "going" },
+      { name: "Boston, Massachusetts", detail: "Wed · Dec 23 — fly home to Boston from Tampa", lat: 42.3601, lng: -71.0589, status: "going" }
     ];
 
     // PAST_TRIP_ROUTES: the route of every finished trip's detail page —
@@ -937,6 +947,7 @@ try {
       "cadiz": ["Cádiz, Spain", 36.5271, -6.2886],
       "dubrovnik": ["Dubrovnik, Croatia", 42.6507, 18.0944],
       "eastham": ["Eastham, Massachusetts", 41.8301, -69.9743],
+      "estero": ["Estero, Florida", 26.4381, -81.8068],
       "falmouth": ["Falmouth, Jamaica", 18.4936, -77.6556],
       "fort-myers": ["Fort Myers, Florida", 26.6406, -81.8723],
       "frigiliana": ["Frigiliana, Spain", 36.7911, -3.8951],
@@ -1013,9 +1024,11 @@ try {
       "southampton": ["Southampton, England", 50.9049, -1.4043],
       "split": ["Split, Croatia", 43.5081, 16.4402],
       "st-croix": ["St. Croix, US Virgin Islands", 17.7125, -64.8814],
+      "st-petersburg": ["St Petersburg, Florida", 27.7676, -82.6403],
       "st-johns-antigua": ["St. John’s, Antigua", 17.1274, -61.8468],
       "sydney": ["Sydney, Nova Scotia, Canada", 46.1368, -60.1942],
       "taormina": ["Taormina, Sicily, Italy", 37.8532, 15.2938],
+      "tampa": ["Tampa, Florida", 27.9506, -82.4572],
       "toledo": ["Toledo, Spain", 39.8618, -4.0252],
       "tortola": ["Tortola, British Virgin Islands", 18.4236, -64.6185],
       "toulon": ["Toulon, France", 43.1242, 5.928],
@@ -2124,11 +2137,12 @@ try {
         },
         "december-caribbean": {
           title: "Caribbean",
-          range: "November 28 – December 19, 2026 · 21 days",
+          range: "November 28 – December 23, 2026 · 25 days",
           bookings: [
-            "JetBlue Boston → Ft Lauderdale (Nov 28), home Dec 19",
+            "JetBlue Boston → Ft Lauderdale (Nov 28), home Dec 23 from Tampa",
             "Bahia Mar, Ft Lauderdale — 1 night before the first sailing",
             "Adventure of the Seas — Ocean View, three back-to-back sailings (6 + 8 + 6 nights), same cabin throughout",
+            "Florida extension: rental car Dec 19–23 — staying with a friend in Estero (Dec 19–20) and with family in St Petersburg (Dec 21–22)",
             "Royal Beach Club day passes booked for the Nov 30 and Dec 18 Nassau stops"
           ],
           stops: [
@@ -2142,7 +2156,10 @@ try {
             ["Dec 15", "Cozumel, Mexico", "KUZA Beach day pass"],
             ["Dec 16", "Puerto Costa Maya, Mexico", "Tubing on Bacalar's Seven Color Lagoon"],
             ["Dec 18", "Nassau, Bahamas", "Royal Beach Club day pass"],
-            ["Dec 19", "Ft Lauderdale", "Disembark; fly home to Boston"]
+            ["Dec 19", "Ft Lauderdale", "Disembark; drive to Estero"],
+            ["Dec 19–20", "Estero", "Staying with a friend"],
+            ["Dec 21–22", "St Petersburg", "Staying with family"],
+            ["Dec 23", "Tampa", "Fly home to Boston"]
           ]
         },
         "january-caribbean": {
@@ -2383,8 +2400,8 @@ try {
           bookings: [
             "Legend of the Seas, 8nt Southern Caribbean from Fort Lauderdale — Ocean View (10% obstructed)",
             "Legend of the Seas, 6nt Western Caribbean from Fort Lauderdale — Ocean View (10% obstructed)",
-            "Vision of the Seas, 7nt Southern Caribbean from San Juan — Spacious Ocean View Balcony",
-            "Vision of the Seas, 7nt Southern Caribbean from San Juan — Spacious Ocean View Balcony",
+            "Vision of the Seas, 7nt Southern Caribbean from San Juan — Junior Suite",
+            "Vision of the Seas, 7nt Southern Caribbean from San Juan — Junior Suite",
             "Flights & hotels: Boston → Fort Lauderdale (Jan 7), Fort Lauderdale → San Juan (Jan 22), San Juan → Boston (Feb 6); a night each in Fort Lauderdale & San Juan"
           ],
           stops: [
