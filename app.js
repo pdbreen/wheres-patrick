@@ -21,8 +21,11 @@ try {
     // shows that port's photo — unless the day's plan text names an attraction
     // in PLAN_HEROES, whose photo wins (a Naples day planned around the
     // Herculaneum excursion shows Herculaneum, not Naples). On a SEA day the
-    // hero shows the NEXT port's photo with a "Next stop: …" caption. A port
-    // with no photo falls back to HERO_FALLBACK, a generic ship at sea.
+    // hero shows HERO_FALLBACK, the generic ship-at-sea photo (the sea-day
+    // fallback) — never the next port's photo or a "Next stop: …" caption
+    // for it: the next port's photo belongs to its own day, and the next
+    // port is already named in the hero copy's arrival box and the cards.
+    // A port with no photo falls back to HERO_FALLBACK too.
     //
     // PORT_HEROES maps a day-card title (port name) to its hero photo.
     // PLAN_HEROES maps an attraction keyword in the day's plan text to its
@@ -80,8 +83,8 @@ try {
       "Costa Maya": "assets/hero-costa-maya.jpg"
     };
     // STOP_HEROES is the same mapping keyed by CURRENT_TRIP_STOPS names
-    // (defined below): heroFromStops uses it to advance the hero PHOTO
-    // along with the "Next stop" label on pages where the day-cards are
+    // (defined below): heroFromStops uses it to resolve the hero PHOTO
+    // for the stop marked "today" on pages where the day-cards are
     // not in the document (the published home page), so the image follows
     // the trip on its own between publishes, exactly as the label does.
     const STOP_HEROES = {
@@ -212,9 +215,13 @@ try {
       // departed. CURRENT_TRIP_STOPS (defined below, and the same list the
       // home-page map renders) always names where Patrick is today and
       // which stops are still to come, so the first "going" stop after
-      // today — whether today is an at-sea day or a port day — is the
-      // hero's next stop, and its coordinates replace the label's coords
-      // whenever the label advances. When no stop is still to come,
+      // a port day is the hero's next stop, and its coordinates replace
+      // the label's coords whenever the label advances. On a sea day
+      // nothing advances — no stop is marked "today" at all on the
+      // December sailings' sea days, and where a trip does carry an
+      // at-sea "today" stop the hero likewise keeps the baked
+      // ship-at-sea photo and its "Today" label, never the next port's
+      // photo or a "Next stop" label for it. When no stop is still to come,
       // today is the trip's final stop (the arrival home) and the label
       // shows that stop as a home line instead of a stale "Next stop".
       // Deferred with setTimeout so the const further down this file is
@@ -320,20 +327,19 @@ try {
         for (i = ti + 1; i < CURRENT_TRIP_STOPS.length; i++) {
           s = CURRENT_TRIP_STOPS[i];
           if (s.status !== "going" || /^at sea/i.test(s.name)) { continue; }
+          // Sea day: the hero does NOT advance to the next stop — not
+          // its photo and not a "Next stop" label. It keeps the baked
+          // ship-at-sea photo, its credit and its "Today" label (the
+          // sea-day fallback, mirroring the day-card logic below); the
+          // next stop's photo renders on its own day, when that stop
+          // is marked "today" and the port-day paths above and below
+          // show it. On a port day the label below still advances to
+          // name the next stop, while the photo stays with today's
+          // port (the card logic, or the baked markup, owns it).
+          if (/^at sea/i.test(CURRENT_TRIP_STOPS[ti].name)) { return; }
           if (kicker) { kicker.textContent = "Next stop"; }
           placeEl.textContent = HERO_STOP_LABELS[s.name] || s.name;
           if (coords) { coords.innerHTML = fmtHeroCoords(s.lat, s.lng); }
-          // On a sea day the hero PHOTO advances to the next stop too,
-          // mirroring the day-card logic below — this is what carries
-          // the photo change on the published home page, where the
-          // day-cards are absent. On a port day the photo stays with
-          // today's port (the card logic, or the baked markup, owns it).
-          var stopFile = STOP_HEROES[s.name];
-          if (stopFile && heroKnown(stopFile) && /^at sea/i.test(CURRENT_TRIP_STOPS[ti].name)) {
-            img.src = heroSrc(stopFile);
-            img.alt = "Iconic view of " + (HERO_STOP_LABELS[s.name] || s.name) + ", the next port";
-            setCredit(stopFile);
-          }
           return;
         }
         // No stop still to come: today is the trip's last stop — the
@@ -432,21 +438,17 @@ try {
         }
         return;
       }
-      // Sea day: the next port card down the strip is the hero, captioned
-      // with how far away it is.
-      for (var j = idx + 1; j < cards.length; j++) {
-        if (isSea(titleOf(cards[j]))) { continue; }
-        var nextTitle = titleOf(cards[j]);
-        var d0 = cardDate(card), d1 = cardDate(cards[j]);
-        var away = (d0 && d1) ? Math.round((d1 - d0) / 86400000) : (j - idx);
-        var when = away <= 1 ? "tomorrow" : away + " days away";
-        var nf = portFile(nextTitle);
-        show(nf || HERO_FALLBACK, nextTitle, "Next stop",
-          nf ? "Iconic view of " + nextTitle + ", the next port" : "A cruise ship at sea",
-          "Next stop: " + nextTitle + " · " + when);
-        return;
-      }
-      // Sea day with no later port in the cards: stay with the ship at sea.
+      // Sea day: the hero stays with the ship at sea — the sea-day
+      // fallback — with today's own label and the at-sea credit. It
+      // never borrows the next port card's photo or a "Next stop"
+      // caption/label for it: that photo belongs to the port's own
+      // day (on Tue Dec 1, 2026 this branch rendered Samaná's photo,
+      // credit and "Next stop: Samaná" label, when Samaná is Dec 2's
+      // port; Dec 1 is a sea day with no "today" stop in
+      // CURRENT_TRIP_STOPS, so the baked at-sea hero is the hero).
+      // The next port still appears in the hero copy's arrival box
+      // and in the day-cards below, and on its own day the port-day
+      // branch above renders its photo as before.
       show(HERO_FALLBACK, title, "Today", "A cruise ship at sea", null);
     })();
 
@@ -461,7 +463,7 @@ try {
     const CURRENT_TRIP_STOPS = [
       { name: "Boston, Massachusetts", detail: "Sat · Nov 28 — the trip begins: fly Boston to Ft Lauderdale (B6 69, 10:10 AM → 1:40 PM)", lat: 42.3601, lng: -71.0589, status: "been" },
       { name: "Ft Lauderdale, Florida", detail: "Sun · Nov 29 — board Adventure of the Seas in Ft Lauderdale for the first December Caribbean cruise", lat: 26.0919, lng: -80.1143, status: "been" },
-      { name: "Nassau, Bahamas", detail: "Mon · Nov 30 — a beach-club day on Paradise Island", lat: 25.048, lng: -77.3554, status: "today" },
+      { name: "Nassau, Bahamas", detail: "Mon · Nov 30 — a beach-club day on Paradise Island", lat: 25.048, lng: -77.3554, status: "been" },
       { name: "Samaná, Dominican Republic", detail: "Wed · Dec 2 — a beach and snorkeling day in Samaná", lat: 19.2056, lng: -69.3367, status: "going" },
       { name: "Puerto Plata, Dominican Republic", detail: "Thu · Dec 3 — a beach-club day in Puerto Plata", lat: 19.7935, lng: -70.6871, status: "going" },
       { name: "Ft Lauderdale, Florida", detail: "Sat · Dec 5 — turnaround in Ft Lauderdale; board the second sailing", lat: 26.0919, lng: -80.1143, status: "going" },
