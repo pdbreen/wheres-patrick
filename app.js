@@ -545,16 +545,20 @@ try {
     })();
 
     // ----- Feature 2: local time where Patrick is -----
-    // The hero's data-tz is the zone Patrick himself is on at publish
-    // time — ashore it is the place's zone; at sea it is the ship's
-    // clock (the zone his own device reports), NOT the last port's
-    // zone: mid-crossing the ship sets its clocks back as it sails
-    // west, so a port zone left in data-tz drifts hours away from his
-    // actual local time (the Azores zone stayed in the hero for days
-    // after the ship had crossed to UTC−4). Known upcoming setbacks
-    // ride along in data-tz-schedule as {from, tz} steps — "from" is
-    // a UTC instant — and the clock adopts each step as it passes, so
-    // the line keeps tracking his local time between publishes.
+    // The hero's data-tz is Patrick's PHONE time at publish time —
+    // the zone his own phone/device reports — never ship time and
+    // never a zone inferred from the place he is visiting: ship time
+    // does not always agree with the timezone of where he is, and
+    // his phone can move to a new zone while the ship's clocks stay
+    // put (Dec 4, 2026: at sea toward Ft Lauderdale the ship was
+    // still on Atlantic UTC−4 while his phone had already moved to
+    // UTC−5, so a ship-time data-tz left the homepage clock an hour
+    // fast). When the publish context gives only a fixed offset,
+    // data-tz carries that fixed-offset zone (e.g. Etc/GMT+5 for
+    // UTC−5). Known upcoming phone-time changes ride along in
+    // data-tz-schedule as {from, tz} steps — "from" is a UTC
+    // instant — and the clock adopts each step as it passes, so
+    // the line keeps tracking his phone time between publishes.
     (function () {
       var hero = document.getElementById("hero");
       var line = document.getElementById("local-time");
