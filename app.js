@@ -466,8 +466,8 @@ try {
       { name: "Nassau, Bahamas", detail: "Mon · Nov 30 — a beach-club day on Paradise Island", lat: 25.048, lng: -77.3554, status: "been" },
       { name: "Samaná, Dominican Republic", detail: "Wed · Dec 2 — a beach and snorkeling day in Samaná", lat: 19.2056, lng: -69.3367, status: "been" },
       { name: "Puerto Plata, Dominican Republic", detail: "Thu · Dec 3 — a beach-club day in Puerto Plata", lat: 19.7935, lng: -70.6871, status: "been" },
-      { name: "Ft Lauderdale, Florida", detail: "Sat · Dec 5 — turnaround in Ft Lauderdale; board the second sailing", lat: 26.0919, lng: -80.1143, status: "today" },
-      { name: "Nassau, Bahamas", detail: "Sun · Dec 6 — the Hero World Challenge final round at Albany Golf Club", lat: 25.048, lng: -77.3554, status: "going" },
+      { name: "Ft Lauderdale, Florida", detail: "Sat · Dec 5 — turnaround in Ft Lauderdale; board the second sailing", lat: 26.0919, lng: -80.1143, status: "been" },
+      { name: "Nassau, Bahamas", detail: "Sun · Dec 6 — the Hero World Challenge final round at Albany Golf Club", lat: 25.048, lng: -77.3554, status: "today" },
       { name: "Oranjestad, Aruba", detail: "Wed · Dec 9 — Oranjestad, Aruba", lat: 12.519, lng: -70.037, status: "going" },
       { name: "Willemstad, Curaçao", detail: "Thu · Dec 10 — Willemstad, Curaçao", lat: 12.1224, lng: -68.9335, status: "going" },
       { name: "Ft Lauderdale, Florida", detail: "Sun · Dec 13 — turnaround in Ft Lauderdale; board the third sailing", lat: 26.0919, lng: -80.1143, status: "going" },
@@ -811,7 +811,7 @@ try {
     // [name, lat, lng, upcoming trips stopping there, next stop there]
     var WORLD_FUTURE_PLACES = [
       ["Seattle, Washington", 47.6062, -122.3321, 2, "May 2027"],
-      ["Ft Lauderdale, Florida", 26.0919, -80.1143, 1, "Jan 2028"],
+      ["Ft Lauderdale, Florida", 26.0919, -80.1143, 2, "Nov 2027"],
       ["Nassau, Bahamas", 25.048, -77.3554, 1, "Feb 2027"],
       ["Puerto Plata, Dominican Republic", 19.7935, -70.6871, 1, "Feb 2027"],
       ["Oranjestad, Aruba", 12.519, -70.037, 1, "Jan 2028"],
@@ -849,13 +849,16 @@ try {
       ["Papeete, Tahiti", -17.535, -149.5696, 1, "Apr 2027"],
       ["Moorea, French Polynesia", -17.5388, -149.8294, 1, "Apr 2027"],
       ["Raiatea, French Polynesia", -16.7314, -151.4446, 1, "Apr 2027"],
-      ["Barcelona, Spain", 41.3874, 2.1686, 1, "May 2027"],
-      ["Palma de Mallorca, Spain", 39.5696, 2.6502, 1, "May 2027"],
+      ["Barcelona, Spain", 41.3874, 2.1686, 2, "May 2027"],
+      ["Palma de Mallorca, Spain", 39.5696, 2.6502, 2, "May 2027"],
       ["Marseille, France", 43.2965, 5.3698, 1, "May 2027"],
       ["La Spezia, Italy", 44.1025, 9.8241, 1, "May 2027"],
       ["Civitavecchia (Rome), Italy", 42.0956, 11.7879, 1, "May 2027"],
       ["Naples, Italy", 40.8518, 14.2681, 1, "May 2027"],
-      ["M\u00e1laga, Spain", 36.7213, -4.4214, 1, "May 2027"],
+      ["M\u00e1laga, Spain", 36.7213, -4.4214, 2, "May 2027"],
+      ["Alicante, Spain", 38.3452, -0.4815, 1, "Nov 2027"],
+      ["Cartagena, Spain", 37.6257, -0.9966, 1, "Nov 2027"],
+      ["Tangier, Morocco", 35.7595, -5.834, 1, "Nov 2027"],
       ["Seville, Spain", 37.3891, -5.9845, 1, "May 2027"],
       ["C\u00f3rdoba, Spain", 37.8847, -4.7792, 1, "May 2027"],
       ["Tortola, British Virgin Islands", 18.4236, -64.6185, 1, "Jun 2027"],
@@ -2097,8 +2100,11 @@ try {
       //            icon's tooltip.
       // WHEN A SAILING ENDS: delete its entry — past sailings get
       // no icon.
-      // Verified Nov 24, 2026 against the loyalty tracker; these
-      // are the only future sailings that earn a block.
+      // Verified Dec 5, 2026 against the loyalty tracker, after the
+      // Explorer transatlantic (Nov 1–15, 2027) was added to the
+      // Alaska trip — its points pull the 1,050 block forward to
+      // Mariner (Dec 2027) and the 1,120 block to Vision (Jan 2028);
+      // these are the only future sailings that earn a block.
       // ==========================================================
       var CRYSTAL_BLOCK_SAILINGS = [
         { trip: "january-caribbean", match: ["Odyssey of the Seas", "Eastern Caribbean"], points: 700, note: "also Pinnacle Club + free cruise #1", sailing: "Odyssey of the Seas, Eastern Caribbean, Jan 3–14, 2027" },
@@ -2106,8 +2112,8 @@ try {
         { trip: "australia", match: ["Quantum of the Seas", "transpacific"], points: 840, note: "", sailing: "Quantum of the Seas, Transpacific, Apr 11–May 3, 2027" },
         { trip: "alaska-panama-canal", match: ["Anthem of the Seas", "Northbound"], points: 910, note: "", sailing: "Anthem of the Seas, Alaska Northbound, Sep 3–10, 2027" },
         { trip: "alaska-panama-canal", match: ["Serenade of the Seas", "Panama Canal"], points: 980, note: "", sailing: "Serenade of the Seas, Panama Canal, Oct 7–22, 2027" },
-        { trip: "legend-vision", match: ["Legend of the Seas", "8nt Southern Caribbean"], points: 1050, note: "also free cruise #2", sailing: "Legend of the Seas, Caribbean, Jan 8–16, 2028" },
-        { trip: "japan", match: ["Spectrum of the Seas", "Shanghai → Yokohama"], points: 1120, note: "", sailing: "Spectrum of the Seas, Shanghai → Yokohama, Mar 15–23, 2028" },
+        { trip: "liberty-mariner", match: ["Mariner of the Seas", "Dec 11–18"], points: 1050, note: "also free cruise #2", sailing: "Mariner of the Seas, Western Caribbean, Dec 11–18, 2027" },
+        { trip: "legend-vision", match: ["Vision of the Seas", "Jan 30–Feb 6"], points: 1120, note: "", sailing: "Vision of the Seas, Southern Caribbean, Jan 30–Feb 6, 2028" },
         { trip: "japan", match: ["Voyager of the Seas", "Yokohama → Seattle"], points: 1190, note: "", sailing: "Voyager of the Seas, Tokyo–Seattle, Apr 13–29, 2028" }
       ];
       function crystalFor(tripKey, bookingText) {
@@ -2275,12 +2281,14 @@ try {
           title: "Grandeur & Star",
           range: "June 4 – 20, 2027 · 16 nights",
           bookings: [
+            "Delta Boston → San Juan (Jun 4); Coral Princess Hotel, San Juan — 1 night",
             "Grandeur of the Seas, 7nt Southern Caribbean from San Juan (Jun 5–12)",
-            "Star of the Seas, 7nt Eastern Caribbean from Port Canaveral (Jun 13–20)",
-            "Flights & hotels: Boston → San Juan (Jun 4), a night in San Juan, San Juan → Orlando (Jun 12), a night in Orlando, home from Orlando (Jun 20)"
+            "Delta San Juan → Orlando via Atlanta (Jun 12); Hampton Inn Orlando-International Airport — 1 night (Jun 12–13)",
+            "Go Port shuttle from Orlando airport to Port Canaveral (Jun 13)",
+            "Star of the Seas, 7nt Eastern Caribbean from Port Canaveral (Jun 13–20)"
           ],
           stops: [
-            ["Jun 4", "San Juan, Puerto Rico", "Fly in from Boston; night in San Juan"],
+            ["Jun 4", "San Juan, Puerto Rico", "Fly in from Boston; night at the Coral Princess Hotel"],
             ["Jun 5", "San Juan, Puerto Rico", "Board Grandeur of the Seas"],
             ["Jun 6", "Tortola, British Virgin Islands", "Port day"],
             ["Jun 7", "Philipsburg, St. Maarten", "Port day"],
@@ -2288,11 +2296,11 @@ try {
             ["Jun 9", "Basseterre, St. Kitts", "Port day"],
             ["Jun 10", "St. Croix, US Virgin Islands", "Port day"],
             ["Jun 11", "At sea", "Sea day"],
-            ["Jun 12", "San Juan → Orlando", "Disembark; fly to Orlando for the night"],
-            ["Jun 13", "Port Canaveral, Florida", "Board Star of the Seas"],
+            ["Jun 12", "San Juan → Orlando", "Disembark; fly via Atlanta to Orlando; night at the Hampton Inn Orlando-International Airport"],
+            ["Jun 13", "Port Canaveral, Florida", "Go Port shuttle from Orlando airport to Port Canaveral; board Star of the Seas"],
             ["Jun 14", "Perfect Day at CocoCay", "Port day"],
             ["Jun 15", "At sea", "Sea day"],
-            ["Jun 16", "Charlotte Amalie, St. Thomas", "Port day"],
+            ["Jun 16", "Charlotte Amalie, St. Thomas", "Turbo Cat snorkel & beach escape in the afternoon"],
             ["Jun 17", "Philipsburg, St. Maarten", "Port day — second call of the trip"],
             ["Jun 18–19", "At sea", "Two sea days"],
             ["Jun 20", "Port Canaveral, Florida", "Disembark; fly home to Boston from Orlando"]
@@ -2308,11 +2316,11 @@ try {
           ]
         },
         "alaska-panama-canal": {
-          title: "Alaska & Panama Canal",
-          range: "August 20 – October 30, 2027 · 71 days",
+          title: "Alaska, Panama Canal & Transatlantic",
+          range: "August 20 – November 15, 2027 · 87 days",
           bookings: [
             "Alaska Airlines Boston → Fairbanks via Seattle (Aug 20); Enterprise rental SUV",
-            "Sophie Station Suites, Fairbanks (2n); Denali Cabins (2n); Denali Fireside Cabin, Talkeetna (1n)",
+            "Sophie Station Suites, Fairbanks (2n); McKinley Creekside Cabins, Denali (2n); Denali Fireside Cabin, Talkeetna (1n)",
             "Alaska Railroad Coastal Classic, Anchorage → Seward (Aug 27) — GoldStar Service",
             "Anthem of the Seas, 7nt Southbound Alaska & Hubbard Glacier — Ocean View Balcony Guarantee",
             "Anthem of the Seas, 7nt Northbound Alaska, Vancouver → Seward (Sep 3–10)",
@@ -2323,7 +2331,9 @@ try {
             "San Diego, 4 nights between sailings (Oct 3–7)",
             "Serenade of the Seas, 15nt Panama Canal eastward — Spacious Ocean View Balcony, Deluxe Beverage Package booked",
             "Amtrak Tampa → Miami (Oct 22); 1 night in Miami",
-            "Hero of the Seas, 7nt Perfect Day CocoCay & East Caribbean — Ocean View"
+            "Hero of the Seas, 7nt Perfect Day CocoCay & East Caribbean — Ocean View",
+            "Fly Miami → Barcelona (Oct 30–31); 1 night in Barcelona before boarding",
+            "Explorer of the Seas, 14nt Spain & Morocco Transatlantic, Barcelona → Ft Lauderdale — Spacious Ocean View Balcony (Nov 1–15)"
           ],
           stops: [
             ["Aug 20–21", "Fairbanks", "Chena Hot Springs self-drive day trip (Aug 21)"],
@@ -2368,7 +2378,15 @@ try {
             ["Oct 26", "Philipsburg, St Maarten", "Boardwalk & Great Bay Beach day"],
             ["Oct 27", "Charlotte Amalie, St Thomas", "Blackbeard's Castle, the 99 Steps & Magens Bay"],
             ["Oct 29", "Perfect Day at CocoCay", "Beach & waterpark day"],
-            ["Oct 30", "Miami", "Disembark; fly home to Boston"]
+            ["Oct 30–31", "Miami → Barcelona", "Disembark Hero of the Seas; fly to Barcelona and spend a night ashore"],
+            ["Nov 1", "Barcelona, Spain", "Board Explorer of the Seas for the transatlantic crossing"],
+            ["Nov 2", "Palma de Mallorca, Spain", "Port day"],
+            ["Nov 3", "Alicante, Spain", "Port day"],
+            ["Nov 4", "Cartagena, Spain", "Port day"],
+            ["Nov 5", "Málaga, Spain", "Port day"],
+            ["Nov 6", "Tangier, Morocco", "Port day"],
+            ["Nov 7–14", "At sea", "Transatlantic crossing"],
+            ["Nov 15", "Ft Lauderdale, Florida", "Disembark; fly home to Boston"]
           ]
         },
         "liberty-mariner": {
@@ -2377,8 +2395,8 @@ try {
           tentative: false,
           bookings: [
             "Liberty of the Seas, 5nt Western Caribbean from Galveston — Ocean View Balcony",
-            "Mariner of the Seas, 7nt Western Caribbean from New Orleans — Ocean View Balcony",
-            "Mariner of the Seas, 7nt Western Caribbean from New Orleans — Ocean View Balcony",
+            "Mariner of the Seas, 7nt Western Caribbean from New Orleans (Dec 4–11) — Ocean View Balcony",
+            "Mariner of the Seas, 7nt Western Caribbean from New Orleans (Dec 11–18) — Ocean View Balcony",
             "Flights & hotels: Boston → Houston (Nov 26), Houston → New Orleans (Dec 2), 2 nights in New Orleans, home Dec 18"
           ],
           stops: [
@@ -2406,8 +2424,8 @@ try {
           bookings: [
             "Legend of the Seas, 8nt Southern Caribbean from Fort Lauderdale — Ocean View (10% obstructed)",
             "Legend of the Seas, 6nt Western Caribbean from Fort Lauderdale — Ocean View (10% obstructed)",
-            "Vision of the Seas, 7nt Southern Caribbean from San Juan — Junior Suite",
-            "Vision of the Seas, 7nt Southern Caribbean from San Juan — Junior Suite",
+            "Vision of the Seas, 7nt Southern Caribbean from San Juan (Jan 23–30) — Junior Suite",
+            "Vision of the Seas, 7nt Southern Caribbean from San Juan (Jan 30–Feb 6) — Junior Suite",
             "Flights & hotels: Boston → Fort Lauderdale (Jan 7), Fort Lauderdale → San Juan (Jan 22), San Juan → Boston (Feb 6); a night each in Fort Lauderdale & San Juan"
           ],
           stops: [
