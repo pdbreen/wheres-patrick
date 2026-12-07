@@ -467,7 +467,7 @@ try {
       { name: "Samaná, Dominican Republic", detail: "Wed · Dec 2 — a beach and snorkeling day in Samaná", lat: 19.2056, lng: -69.3367, status: "been" },
       { name: "Puerto Plata, Dominican Republic", detail: "Thu · Dec 3 — a beach-club day in Puerto Plata", lat: 19.7935, lng: -70.6871, status: "been" },
       { name: "Ft Lauderdale, Florida", detail: "Sat · Dec 5 — turnaround in Ft Lauderdale; board the second sailing", lat: 26.0919, lng: -80.1143, status: "been" },
-      { name: "Nassau, Bahamas", detail: "Sun · Dec 6 — the Hero World Challenge final round at Albany Golf Club", lat: 25.048, lng: -77.3554, status: "today" },
+      { name: "Nassau, Bahamas", detail: "Sun · Dec 6 — the Hero World Challenge final round at Albany Golf Club", lat: 25.048, lng: -77.3554, status: "been" },
       { name: "Oranjestad, Aruba", detail: "Wed · Dec 9 — Oranjestad, Aruba", lat: 12.519, lng: -70.037, status: "going" },
       { name: "Willemstad, Curaçao", detail: "Thu · Dec 10 — Willemstad, Curaçao", lat: 12.1224, lng: -68.9335, status: "going" },
       { name: "Ft Lauderdale, Florida", detail: "Sun · Dec 13 — turnaround in Ft Lauderdale; board the third sailing", lat: 26.0919, lng: -80.1143, status: "going" },
