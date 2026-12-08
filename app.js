@@ -418,9 +418,17 @@ try {
         var d = cardDate(card);
         if (d && d.getTime() === today.getTime()) { idx = i; }
       });
-      // The "What's next" strip always leads with today; if no card date
-      // matches the viewer's clock, treat the first card as today's.
-      if (idx === -1) { idx = 0; }
+      // The "What's next" strip can lead with tomorrow (today is the
+      // hero above it); then no card matches the viewer's clock and the
+      // baked hero already describes today — never borrow tomorrow's
+      // port photo or label for it. Only when the strip is stale (its
+      // first card already past) fall back to treating that card as
+      // today's, as before.
+      if (idx === -1) {
+        var firstDate = cards.length ? cardDate(cards[0]) : null;
+        if (firstDate && firstDate.getTime() > today.getTime()) { return; }
+        idx = 0;
+      }
 
       var card = cards[idx];
       var title = titleOf(card);
@@ -468,6 +476,9 @@ try {
       { name: "Puerto Plata, Dominican Republic", detail: "Thu · Dec 3 — a beach-club day in Puerto Plata", lat: 19.7935, lng: -70.6871, status: "been" },
       { name: "Ft Lauderdale, Florida", detail: "Sat · Dec 5 — turnaround in Ft Lauderdale; board the second sailing", lat: 26.0919, lng: -80.1143, status: "been" },
       { name: "Nassau, Bahamas", detail: "Sun · Dec 6 — the Hero World Challenge final round at Albany Golf Club", lat: 25.048, lng: -77.3554, status: "been" },
+      // Mon Dec 7 (been) and Tue Dec 8 (today) are cruising sea days
+      // toward Aruba: sea days get no pin and no "today" stop here, so
+      // Nassau stays the latest stop and Oranjestad is next.
       { name: "Oranjestad, Aruba", detail: "Wed · Dec 9 — Oranjestad, Aruba", lat: 12.519, lng: -70.037, status: "going" },
       { name: "Willemstad, Curaçao", detail: "Thu · Dec 10 — Willemstad, Curaçao", lat: 12.1224, lng: -68.9335, status: "going" },
       { name: "Ft Lauderdale, Florida", detail: "Sun · Dec 13 — turnaround in Ft Lauderdale; board the third sailing", lat: 26.0919, lng: -80.1143, status: "going" },
@@ -2110,11 +2121,12 @@ try {
         { trip: "january-caribbean", match: ["Odyssey of the Seas", "Eastern Caribbean"], points: 700, note: "also Pinnacle Club + free cruise #1", sailing: "Odyssey of the Seas, Eastern Caribbean, Jan 3–14, 2027" },
         { trip: "australia", match: ["Celebrity Edge", "New Zealand"], points: 770, note: "", sailing: "Celebrity Edge, New Zealand, Mar 13–24, 2027" },
         { trip: "australia", match: ["Quantum of the Seas", "transpacific"], points: 840, note: "", sailing: "Quantum of the Seas, Transpacific, Apr 11–May 3, 2027" },
-        { trip: "alaska-panama-canal", match: ["Anthem of the Seas", "Northbound"], points: 910, note: "", sailing: "Anthem of the Seas, Alaska Northbound, Sep 3–10, 2027" },
+        { trip: "alaska-panama-canal", match: ["Anthem of the Seas", "Southbound Alaska & Hubbard Glacier —"], points: 910, note: "", sailing: "Anthem of the Seas, Alaska Southbound, Aug 27–Sep 3, 2027" },
         { trip: "alaska-panama-canal", match: ["Serenade of the Seas", "Panama Canal"], points: 980, note: "", sailing: "Serenade of the Seas, Panama Canal, Oct 7–22, 2027" },
-        { trip: "liberty-mariner", match: ["Mariner of the Seas", "Dec 11–18"], points: 1050, note: "also free cruise #2", sailing: "Mariner of the Seas, Western Caribbean, Dec 11–18, 2027" },
-        { trip: "legend-vision", match: ["Vision of the Seas", "Jan 30–Feb 6"], points: 1120, note: "", sailing: "Vision of the Seas, Southern Caribbean, Jan 30–Feb 6, 2028" },
-        { trip: "japan", match: ["Voyager of the Seas", "Yokohama → Seattle"], points: 1190, note: "", sailing: "Voyager of the Seas, Tokyo–Seattle, Apr 13–29, 2028" }
+        { trip: "liberty-mariner", match: ["Mariner of the Seas", "Dec 4–11"], points: 1050, note: "also free cruise #2", sailing: "Mariner of the Seas, Western Caribbean, Dec 4–11, 2027" },
+        { trip: "legend-vision", match: ["Vision of the Seas", "Jan 23–30"], points: 1120, note: "", sailing: "Vision of the Seas, Southern Caribbean, Jan 23–30, 2028" },
+        { trip: "japan", match: ["Voyager of the Seas", "Yokohama → Seattle"], points: 1190, note: "", sailing: "Voyager of the Seas, Tokyo–Seattle, Apr 13–29, 2028" },
+        { trip: "iceland-greenland", match: ["Jewel of the Seas", "Copenhagen → Boston"], points: 1260, note: "", sailing: "Jewel of the Seas, Iceland & Greenland, Aug 29–Sep 15, 2028" }
       ];
       function crystalFor(tripKey, bookingText) {
         for (var i = 0; i < CRYSTAL_BLOCK_SAILINGS.length; i++) {
