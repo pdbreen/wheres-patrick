@@ -476,10 +476,10 @@ try {
       { name: "Puerto Plata, Dominican Republic", detail: "Thu · Dec 3 — a beach-club day in Puerto Plata", lat: 19.7935, lng: -70.6871, status: "been" },
       { name: "Ft Lauderdale, Florida", detail: "Sat · Dec 5 — turnaround in Ft Lauderdale; board the second sailing", lat: 26.0919, lng: -80.1143, status: "been" },
       { name: "Nassau, Bahamas", detail: "Sun · Dec 6 — the Hero World Challenge final round at Albany Golf Club", lat: 25.048, lng: -77.3554, status: "been" },
-      // Mon Dec 7 (been) and Tue Dec 8 (today) are cruising sea days
-      // toward Aruba: sea days get no pin and no "today" stop here, so
-      // Nassau stays the latest stop and Oranjestad is next.
-      { name: "Oranjestad, Aruba", detail: "Wed · Dec 9 — Oranjestad, Aruba", lat: 12.519, lng: -70.037, status: "going" },
+      // Mon Dec 7 and Tue Dec 8 were cruising sea days toward Aruba:
+      // sea days get no pin and no stop here. Oranjestad is today,
+      // the latest stop.
+      { name: "Oranjestad, Aruba", detail: "Wed · Dec 9 — Oranjestad, Aruba; sailaway snorkel cruise with BBQ lunch and open bar", lat: 12.519, lng: -70.037, status: "today" },
       { name: "Willemstad, Curaçao", detail: "Thu · Dec 10 — Willemstad, Curaçao", lat: 12.1224, lng: -68.9335, status: "going" },
       { name: "Ft Lauderdale, Florida", detail: "Sun · Dec 13 — turnaround in Ft Lauderdale; board the third sailing", lat: 26.0919, lng: -80.1143, status: "going" },
       { name: "Cozumel, Mexico", detail: "Tue · Dec 15 — Cozumel, Mexico", lat: 20.5103, lng: -86.9493, status: "going" },
