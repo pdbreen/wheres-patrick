@@ -477,12 +477,14 @@ try {
       { name: "Ft Lauderdale, Florida", detail: "Sat · Dec 5 — turnaround in Ft Lauderdale; board the second sailing", lat: 26.0919, lng: -80.1143, status: "been" },
       { name: "Nassau, Bahamas", detail: "Sun · Dec 6 — the Hero World Challenge final round at Albany Golf Club", lat: 25.048, lng: -77.3554, status: "been" },
       // Mon Dec 7 and Tue Dec 8 were cruising sea days toward Aruba,
-      // and Fri Dec 11 and Sat Dec 12 were cruising sea days back toward Ft Lauderdale:
-      // sea days get no pin and no stop here, and no stop is marked
-      // "today" on a sea day. Willemstad is the latest stop.
+      // Fri Dec 11 and Sat Dec 12 were cruising sea days back toward Ft Lauderdale,
+      // and Mon Dec 14 (today) and Thu Dec 17 are cruising sea days on
+      // the third sailing: sea days get no pin and no stop here, and no
+      // stop is marked "today" on a sea day. Ft Lauderdale (Dec 13) is
+      // the latest stop.
       { name: "Oranjestad, Aruba", detail: "Wed · Dec 9 — Oranjestad, Aruba; sailaway snorkel cruise with BBQ lunch and open bar", lat: 12.519, lng: -70.037, status: "been" },
       { name: "Willemstad, Curaçao", detail: "Thu · Dec 10 — Willemstad, Curaçao; Snorkel the Treasures of Caracas Bay", lat: 12.1224, lng: -68.9335, status: "been" },
-      { name: "Ft Lauderdale, Florida", detail: "Sun · Dec 13 — turnaround in Ft Lauderdale; board the third sailing", lat: 26.0919, lng: -80.1143, status: "today" },
+      { name: "Ft Lauderdale, Florida", detail: "Sun · Dec 13 — turnaround in Ft Lauderdale; board the third sailing", lat: 26.0919, lng: -80.1143, status: "been" },
       { name: "Cozumel, Mexico", detail: "Tue · Dec 15 — Cozumel, Mexico", lat: 20.5103, lng: -86.9493, status: "going" },
       { name: "Puerto Costa Maya, Mexico", detail: "Wed · Dec 16 — Puerto Costa Maya, Mexico", lat: 18.7328, lng: -87.6915, status: "going" },
       { name: "Nassau, Bahamas", detail: "Fri · Dec 18 — Nassau, Bahamas", lat: 25.048, lng: -77.3554, status: "going" },
