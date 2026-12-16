@@ -825,7 +825,7 @@ try {
     // [name, lat, lng, upcoming trips stopping there, next stop there]
     var WORLD_FUTURE_PLACES = [
       ["Seattle, Washington", 47.6062, -122.3321, 2, "May 2027"],
-      ["Ft Lauderdale, Florida", 26.0919, -80.1143, 2, "Nov 2027"],
+      ["Ft Lauderdale, Florida", 26.0919, -80.1143, 3, "Jun 2027"],
       ["Nassau, Bahamas", 25.048, -77.3554, 1, "Feb 2027"],
       ["Puerto Plata, Dominican Republic", 19.7935, -70.6871, 1, "Feb 2027"],
       ["Oranjestad, Aruba", 12.519, -70.037, 1, "Jan 2028"],
@@ -879,6 +879,8 @@ try {
       ["St. Croix, US Virgin Islands", 17.7125, -64.8814, 1, "Jun 2027"],
       ["Orlando, Florida", 28.5383, -81.3792, 1, "Jun 2027"],
       ["Port Canaveral, Florida", 28.4103, -80.6188, 1, "Jun 2027"],
+      ["Key West, Florida", 24.5551, -81.78, 1, "Jun 2027"],
+      ["Bimini, Bahamas", 25.7275, -79.2976, 1, "Jun 2027"],
       ["Scituate, Massachusetts", 42.1956, -70.7263, 1, "Jul 2027"],
       ["Fairbanks, Alaska", 64.8378, -147.7164, 1, "Aug 2027"],
       ["Denali, Alaska", 63.7, -148.88, 1, "Aug 2027"],
@@ -2114,11 +2116,12 @@ try {
       //            icon's tooltip.
       // WHEN A SAILING ENDS: delete its entry — past sailings get
       // no icon.
-      // Verified Dec 5, 2026 against the loyalty tracker, after the
-      // Explorer transatlantic (Nov 1–15, 2027) was added to the
-      // Alaska trip — its points pull the 1,050 block forward to
-      // Mariner (Dec 2027) and the 1,120 block to Vision (Jan 2028);
-      // these are the only future sailings that earn a block.
+      // Verified Dec 16, 2026 against the loyalty tracker, after
+      // Celebrity Reflection (Jun 21–25, 2027) was added to the
+      // Grandeur & Star trip — its points pull the 1,050 block
+      // forward to Liberty (Nov 2027) and the 1,190 block to
+      // Voyager's Japan Cherry Blossoms sailing (Apr 2028); these
+      // are the only future sailings that earn a block.
       // ==========================================================
       var CRYSTAL_BLOCK_SAILINGS = [
         { trip: "january-caribbean", match: ["Odyssey of the Seas", "Eastern Caribbean"], points: 700, note: "also Pinnacle Club + free cruise #1", sailing: "Odyssey of the Seas, Eastern Caribbean, Jan 3–14, 2027" },
@@ -2126,9 +2129,9 @@ try {
         { trip: "australia", match: ["Quantum of the Seas", "transpacific"], points: 840, note: "", sailing: "Quantum of the Seas, Transpacific, Apr 11–May 3, 2027" },
         { trip: "alaska-panama-canal", match: ["Anthem of the Seas", "Southbound Alaska & Hubbard Glacier —"], points: 910, note: "", sailing: "Anthem of the Seas, Alaska Southbound, Aug 27–Sep 3, 2027" },
         { trip: "alaska-panama-canal", match: ["Serenade of the Seas", "Panama Canal"], points: 980, note: "", sailing: "Serenade of the Seas, Panama Canal, Oct 7–22, 2027" },
-        { trip: "liberty-mariner", match: ["Mariner of the Seas", "Dec 4–11"], points: 1050, note: "also free cruise #2", sailing: "Mariner of the Seas, Western Caribbean, Dec 4–11, 2027" },
+        { trip: "liberty-mariner", match: ["Liberty of the Seas", "5nt Western Caribbean"], points: 1050, note: "also free cruise #2", sailing: "Liberty of the Seas, Western Caribbean, Nov 27–Dec 2, 2027" },
         { trip: "legend-vision", match: ["Vision of the Seas", "Jan 23–30"], points: 1120, note: "", sailing: "Vision of the Seas, Southern Caribbean, Jan 23–30, 2028" },
-        { trip: "japan", match: ["Voyager of the Seas", "Yokohama → Seattle"], points: 1190, note: "", sailing: "Voyager of the Seas, Tokyo–Seattle, Apr 13–29, 2028" },
+        { trip: "japan", match: ["Voyager of the Seas", "Japan Cherry Blossoms"], points: 1190, note: "", sailing: "Voyager of the Seas, Japan Cherry Blossoms, Apr 1–13, 2028" },
         { trip: "iceland-greenland", match: ["Jewel of the Seas", "Copenhagen → Boston"], points: 1260, note: "", sailing: "Jewel of the Seas, Iceland & Greenland, Aug 29–Sep 15, 2028" }
       ];
       function crystalFor(tripKey, bookingText) {
@@ -2294,13 +2297,14 @@ try {
         },
         "grandeur-star": {
           title: "Grandeur & Star",
-          range: "June 4 – 20, 2027 · 16 nights",
+          range: "June 4 – 25, 2027 · 21 nights",
           bookings: [
             "Delta Boston → San Juan (Jun 4); Coral Princess Hotel, San Juan — 1 night",
             "Grandeur of the Seas, 7nt Southern Caribbean from San Juan (Jun 5–12)",
             "Delta San Juan → Orlando via Atlanta (Jun 12); Hampton Inn Orlando-International Airport — 1 night (Jun 12–13)",
             "Go Port shuttle from Orlando airport to Port Canaveral (Jun 13)",
-            "Star of the Seas, 7nt Eastern Caribbean from Port Canaveral (Jun 13–20)"
+            "Star of the Seas, 7nt Eastern Caribbean from Port Canaveral (Jun 13–20)",
+            "Celebrity Reflection, 4nt Key West & Bahamas from Ft Lauderdale (Jun 21–25)"
           ],
           stops: [
             ["Jun 4", "San Juan, Puerto Rico", "Fly in from Boston; night at the Coral Princess Hotel"],
@@ -2318,7 +2322,12 @@ try {
             ["Jun 16", "Charlotte Amalie, St. Thomas", "Turbo Cat snorkel & beach escape in the afternoon"],
             ["Jun 17", "Philipsburg, St. Maarten", "Port day — second call of the trip"],
             ["Jun 18–19", "At sea", "Two sea days"],
-            ["Jun 20", "Port Canaveral, Florida", "Disembark; fly home to Boston from Orlando"]
+            ["Jun 20", "Port Canaveral, Florida", "Disembark"],
+            ["Jun 21", "Ft Lauderdale, Florida", "Board Celebrity Reflection"],
+            ["Jun 22", "At sea", "Sea day"],
+            ["Jun 23", "Key West, Florida", "Port day"],
+            ["Jun 24", "Bimini, Bahamas", "Port day"],
+            ["Jun 25", "Ft Lauderdale, Florida", "Disembark; fly home to Boston"]
           ]
         },
         "annual-summer-vacation": {
