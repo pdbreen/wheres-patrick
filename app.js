@@ -478,17 +478,16 @@ try {
       { name: "Nassau, Bahamas", detail: "Sun · Dec 6 — the Hero World Challenge final round at Albany Golf Club", lat: 25.048, lng: -77.3554, status: "been" },
       // Mon Dec 7 and Tue Dec 8 were cruising sea days toward Aruba,
       // Fri Dec 11 and Sat Dec 12 were cruising sea days back toward Ft Lauderdale,
-      // and Mon Dec 14 and Thu Dec 17 are cruising sea days on
+      // and Mon Dec 14 and Thu Dec 17 were cruising sea days on
       // the third sailing: sea days get no pin and no stop here, and no
-      // stop is marked "today" on a sea day. Today (Thu Dec 17) is the
-      // cruising day between Puerto Costa Maya and Nassau; Puerto
-      // Costa Maya (Wed Dec 16) is the latest stop.
+      // stop is marked "today" on a sea day. Today (Fri Dec 18) is the
+      // Nassau port day, the third sailing's final port.
       { name: "Oranjestad, Aruba", detail: "Wed · Dec 9 — Oranjestad, Aruba; sailaway snorkel cruise with BBQ lunch and open bar", lat: 12.519, lng: -70.037, status: "been" },
       { name: "Willemstad, Curaçao", detail: "Thu · Dec 10 — Willemstad, Curaçao; Snorkel the Treasures of Caracas Bay", lat: 12.1224, lng: -68.9335, status: "been" },
       { name: "Ft Lauderdale, Florida", detail: "Sun · Dec 13 — turnaround in Ft Lauderdale; board the third sailing", lat: 26.0919, lng: -80.1143, status: "been" },
       { name: "Cozumel, Mexico", detail: "Tue · Dec 15 — Cozumel, Mexico", lat: 20.5103, lng: -86.9493, status: "been" },
       { name: "Puerto Costa Maya, Mexico", detail: "Wed · Dec 16 — Puerto Costa Maya, Mexico", lat: 18.7328, lng: -87.6915, status: "been" },
-      { name: "Nassau, Bahamas", detail: "Fri · Dec 18 — Nassau, Bahamas", lat: 25.048, lng: -77.3554, status: "going" },
+      { name: "Nassau, Bahamas", detail: "Fri · Dec 18 — Nassau, Bahamas", lat: 25.048, lng: -77.3554, status: "today" },
       { name: "Ft Lauderdale, Florida", detail: "Sat · Dec 19 — disembark in Ft Lauderdale; drive to Estero", lat: 26.0919, lng: -80.1143, status: "going" },
       { name: "Estero, Florida", detail: "Sat–Sun · Dec 19–20 — staying with a friend in Estero", lat: 26.4381, lng: -81.8068, status: "going" },
       { name: "St Petersburg, Florida", detail: "Mon–Tue · Dec 21–22 — staying with family in St Petersburg", lat: 27.7676, lng: -82.6403, status: "going" },
