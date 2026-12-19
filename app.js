@@ -76,6 +76,8 @@ try {
       "Willemstad": "assets/hero-willemstad.jpg",
       "Cozumel": "assets/hero-cozumel.jpg",
       "Estero": "assets/hero-estero.jpg",
+      "Siesta Key": "assets/hero-siesta-key.jpg",
+      "Siesta Key, then St Petersburg": "assets/hero-siesta-key.jpg",
       "St Petersburg": "assets/hero-st-petersburg.jpg",
       "St. Petersburg": "assets/hero-st-petersburg.jpg",
       "Saint Petersburg": "assets/hero-st-petersburg.jpg",
@@ -110,6 +112,7 @@ try {
       "Willemstad, Curaçao": "assets/hero-willemstad.jpg",
       "Cozumel, Mexico": "assets/hero-cozumel.jpg",
       "Estero, Florida": "assets/hero-estero.jpg",
+      "Siesta Key, Florida": "assets/hero-siesta-key.jpg",
       "St Petersburg, Florida": "assets/hero-st-petersburg.jpg",
       "Puerto Costa Maya, Mexico": "assets/hero-costa-maya.jpg"
     };
@@ -154,7 +157,8 @@ try {
       "assets/hero-cozumel.jpg": { text: "Photo: Ken Thomas, public domain — Punta Sur, Cozumel", url: "https://commons.wikimedia.org/wiki/File:Cozumel_Punta_Sur_View-27527.jpg" },
       "assets/hero-costa-maya.jpg": { text: "Photo: Juan Ortega, CC BY 3.0 (BlueKay Beach, Mahahual)", url: "https://commons.wikimedia.org/wiki/File:BlueKay_Beach_en_Mahahual,_Mexico_(http-www.bluekaymahahual.com)_-_panoramio_(2).jpg" },
       "assets/hero-estero.jpg": { text: "Photo: Dominic Sherony, CC BY-SA 2.0 (Estero Bay)", url: "https://commons.wikimedia.org/wiki/File:Estero_Bay_(3483391775).jpg" },
-      "assets/hero-st-petersburg.jpg": { text: "Photo: Andrew Heneen, CC BY 4.0 (the St Petersburg skyline at sunrise)", url: "https://commons.wikimedia.org/wiki/File:St._Petersburg_Florida_skyline_at_sunrise_1.jpg" }
+      "assets/hero-st-petersburg.jpg": { text: "Photo: Andrew Heneen, CC BY 4.0 (the St Petersburg skyline at sunrise)", url: "https://commons.wikimedia.org/wiki/File:St._Petersburg_Florida_skyline_at_sunrise_1.jpg" },
+      "assets/hero-siesta-key.jpg": { text: "Photo: 4net, CC BY 3.0 (Siesta Beach, Siesta Key)", url: "https://commons.wikimedia.org/wiki/File:Siesta_Key_Beach._Sarasota_-_panoramio_-_4net_(3).jpg" }
     };
 
     (function () {
@@ -480,15 +484,15 @@ try {
       // Fri Dec 11 and Sat Dec 12 were cruising sea days back toward Ft Lauderdale,
       // and Mon Dec 14 and Thu Dec 17 were cruising sea days on
       // the third sailing: sea days get no pin and no stop here, and no
-      // stop is marked "today" on a sea day. Today (Fri Dec 18) is the
-      // Nassau port day, the third sailing's final port.
+      // stop is marked "today" on a sea day. Today (Sat Dec 19) is the
+      // Ft Lauderdale disembarkation, then the drive to Estero.
       { name: "Oranjestad, Aruba", detail: "Wed · Dec 9 — Oranjestad, Aruba; sailaway snorkel cruise with BBQ lunch and open bar", lat: 12.519, lng: -70.037, status: "been" },
       { name: "Willemstad, Curaçao", detail: "Thu · Dec 10 — Willemstad, Curaçao; Snorkel the Treasures of Caracas Bay", lat: 12.1224, lng: -68.9335, status: "been" },
       { name: "Ft Lauderdale, Florida", detail: "Sun · Dec 13 — turnaround in Ft Lauderdale; board the third sailing", lat: 26.0919, lng: -80.1143, status: "been" },
       { name: "Cozumel, Mexico", detail: "Tue · Dec 15 — Cozumel, Mexico", lat: 20.5103, lng: -86.9493, status: "been" },
       { name: "Puerto Costa Maya, Mexico", detail: "Wed · Dec 16 — Puerto Costa Maya, Mexico", lat: 18.7328, lng: -87.6915, status: "been" },
-      { name: "Nassau, Bahamas", detail: "Fri · Dec 18 — Nassau, Bahamas", lat: 25.048, lng: -77.3554, status: "today" },
-      { name: "Ft Lauderdale, Florida", detail: "Sat · Dec 19 — disembark in Ft Lauderdale; drive to Estero", lat: 26.0919, lng: -80.1143, status: "going" },
+      { name: "Nassau, Bahamas", detail: "Fri · Dec 18 — Nassau, Bahamas", lat: 25.048, lng: -77.3554, status: "been" },
+      { name: "Ft Lauderdale, Florida", detail: "Sat · Dec 19 — disembark in Ft Lauderdale; drive to Estero", lat: 26.0919, lng: -80.1143, status: "today" },
       { name: "Estero, Florida", detail: "Sat–Sun · Dec 19–20 — staying with a friend in Estero", lat: 26.4381, lng: -81.8068, status: "going" },
       { name: "St Petersburg, Florida", detail: "Mon–Tue · Dec 21–22 — staying with family in St Petersburg", lat: 27.7676, lng: -82.6403, status: "going" },
       { name: "Boston, Massachusetts", detail: "Wed · Dec 23 — fly home to Boston from Tampa", lat: 42.3601, lng: -71.0589, status: "going" }
