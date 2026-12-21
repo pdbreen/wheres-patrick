@@ -484,8 +484,8 @@ try {
       // Fri Dec 11 and Sat Dec 12 were cruising sea days back toward Ft Lauderdale,
       // and Mon Dec 14 and Thu Dec 17 were cruising sea days on
       // the third sailing: sea days get no pin and no stop here, and no
-      // stop is marked "today" on a sea day. Today (Sun Dec 20) is a
-      // day with friends in Estero, on the Florida extension.
+      // stop is marked "today" on a sea day. Today (Mon Dec 21) is
+      // Siesta Key, then St Petersburg, on the Florida extension.
       { name: "Oranjestad, Aruba", detail: "Wed · Dec 9 — Oranjestad, Aruba; sailaway snorkel cruise with BBQ lunch and open bar", lat: 12.519, lng: -70.037, status: "been" },
       { name: "Willemstad, Curaçao", detail: "Thu · Dec 10 — Willemstad, Curaçao; Snorkel the Treasures of Caracas Bay", lat: 12.1224, lng: -68.9335, status: "been" },
       { name: "Ft Lauderdale, Florida", detail: "Sun · Dec 13 — turnaround in Ft Lauderdale; board the third sailing", lat: 26.0919, lng: -80.1143, status: "been" },
@@ -493,8 +493,8 @@ try {
       { name: "Puerto Costa Maya, Mexico", detail: "Wed · Dec 16 — Puerto Costa Maya, Mexico", lat: 18.7328, lng: -87.6915, status: "been" },
       { name: "Nassau, Bahamas", detail: "Fri · Dec 18 — Nassau, Bahamas", lat: 25.048, lng: -77.3554, status: "been" },
       { name: "Ft Lauderdale, Florida", detail: "Sat · Dec 19 — disembark in Ft Lauderdale; drive to Estero", lat: 26.0919, lng: -80.1143, status: "been" },
-      { name: "Estero, Florida", detail: "Sat–Sun · Dec 19–20 — staying with a friend in Estero", lat: 26.4381, lng: -81.8068, status: "today" },
-      { name: "Siesta Key, Florida", detail: "Mon · Dec 21 — Siesta Key, then on to St Petersburg", lat: 27.2672, lng: -82.5510, status: "going" },
+      { name: "Estero, Florida", detail: "Sat–Sun · Dec 19–20 — staying with a friend in Estero", lat: 26.4381, lng: -81.8068, status: "been" },
+      { name: "Siesta Key, Florida", detail: "Mon · Dec 21 — Siesta Key, then on to St Petersburg", lat: 27.2672, lng: -82.5510, status: "today" },
       { name: "St Petersburg, Florida", detail: "Mon–Tue · Dec 21–22 — staying with family in St Petersburg", lat: 27.7676, lng: -82.6403, status: "going" },
       { name: "Boston, Massachusetts", detail: "Wed · Dec 23 — fly home to Boston from Tampa", lat: 42.3601, lng: -71.0589, status: "going" }
     ];
@@ -2228,7 +2228,7 @@ try {
           bookings: [
             "Delta Boston → Miami (Feb 5); citizenM Miami Brickell, 1 night",
             "Freedom of the Seas, 5nt Caribbean Getaway — Ocean View Balcony",
-            "Avis rental car, Feb 11–15 — Holiday Inn Express & Suites Port St. Lucie West, 2 nights; staying with a friend in Estero Feb 13–14",
+            "Avis rental car, Feb 11–15 — Holiday Inn Express & Suites Port St. Lucie West, 2 nights; staying with a friend in Estero Feb 13–14, with Koreshan State Park and Corkscrew Swamp Sanctuary on the Estero weekend",
             "Wonder of the Seas, 4nt Bahamas & Perfect Day — Interior",
             "Delta home nonstop to Boston on Feb 19"
           ],
@@ -2238,7 +2238,7 @@ try {
             ["Feb 9", "Puerto Plata, Dominican Republic", "Isabel de Torres Mountain & Puerto Plata City tour"],
             ["Feb 11", "Port St. Lucie, Florida", "Off the ship in Miami; drive north to Port St. Lucie — dinner at Texas Roadhouse"],
             ["Feb 12", "Port St. Lucie & Stuart, Florida", "Exploring the area — Tradition, the Port District boardwalk and Hutchinson Island, with dinner in downtown Stuart"],
-            ["Feb 13–14", "Port St. Lucie & Estero, Florida", "Oxbow Eco-Center trails in the morning, then drive across to Estero — weekend with a friend and Super Bowl Sunday"],
+            ["Feb 13–14", "Port St. Lucie & Estero, Florida", "Oxbow Eco-Center trails in the morning, then drive across to Estero — Koreshan State Park on Saturday afternoon and Corkscrew Swamp Sanctuary on Sunday morning, weekend with a friend and Super Bowl Sunday"],
             ["Feb 16", "Nassau, Bahamas", "Royal Beach Club day pass"],
             ["Feb 18", "Perfect Day at CocoCay", "Hideaway Beach (adults-only) day pass"],
             ["Feb 19", "Miami", "Disembark; fly home to Boston"]
