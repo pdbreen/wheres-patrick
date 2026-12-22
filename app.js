@@ -484,8 +484,8 @@ try {
       // Fri Dec 11 and Sat Dec 12 were cruising sea days back toward Ft Lauderdale,
       // and Mon Dec 14 and Thu Dec 17 were cruising sea days on
       // the third sailing: sea days get no pin and no stop here, and no
-      // stop is marked "today" on a sea day. Today (Mon Dec 21) is
-      // Siesta Key, then St Petersburg, on the Florida extension.
+      // stop is marked "today" on a sea day. Today (Tue Dec 22) is
+      // St Petersburg, on the Florida extension.
       { name: "Oranjestad, Aruba", detail: "Wed · Dec 9 — Oranjestad, Aruba; sailaway snorkel cruise with BBQ lunch and open bar", lat: 12.519, lng: -70.037, status: "been" },
       { name: "Willemstad, Curaçao", detail: "Thu · Dec 10 — Willemstad, Curaçao; Snorkel the Treasures of Caracas Bay", lat: 12.1224, lng: -68.9335, status: "been" },
       { name: "Ft Lauderdale, Florida", detail: "Sun · Dec 13 — turnaround in Ft Lauderdale; board the third sailing", lat: 26.0919, lng: -80.1143, status: "been" },
@@ -494,8 +494,8 @@ try {
       { name: "Nassau, Bahamas", detail: "Fri · Dec 18 — Nassau, Bahamas", lat: 25.048, lng: -77.3554, status: "been" },
       { name: "Ft Lauderdale, Florida", detail: "Sat · Dec 19 — disembark in Ft Lauderdale; drive to Estero", lat: 26.0919, lng: -80.1143, status: "been" },
       { name: "Estero, Florida", detail: "Sat–Sun · Dec 19–20 — staying with a friend in Estero", lat: 26.4381, lng: -81.8068, status: "been" },
-      { name: "Siesta Key, Florida", detail: "Mon · Dec 21 — Siesta Key, then on to St Petersburg", lat: 27.2672, lng: -82.5510, status: "today" },
-      { name: "St Petersburg, Florida", detail: "Mon–Tue · Dec 21–22 — staying with family in St Petersburg", lat: 27.7676, lng: -82.6403, status: "going" },
+      { name: "Siesta Key, Florida", detail: "Mon · Dec 21 — Siesta Key, then on to St Petersburg", lat: 27.2672, lng: -82.5510, status: "been" },
+      { name: "St Petersburg, Florida", detail: "Mon–Tue · Dec 21–22 — staying with family in St Petersburg", lat: 27.7676, lng: -82.6403, status: "today" },
       { name: "Boston, Massachusetts", detail: "Wed · Dec 23 — fly home to Boston from Tampa", lat: 42.3601, lng: -71.0589, status: "going" }
     ];
 
@@ -1048,6 +1048,7 @@ try {
       "sarande": ["Sarandë, Albania", 39.8756, 20.0053],
       "seattle": ["Seattle, Washington", 47.6062, -122.3321],
       "segovia": ["Segovia, Spain", 40.9485, -4.1165],
+      "siesta-key": ["Siesta Key, Florida", 27.2672, -82.5510],
       "sete-cidades": ["Sete Cidades, Azores, Portugal", 37.8607, -25.7927],
       "seward": ["Seward, Alaska", 60.1042, -149.442],
       "sitka": ["Sitka, Alaska", 57.0531, -135.33],
