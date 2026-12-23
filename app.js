@@ -82,7 +82,11 @@ try {
       "St. Petersburg": "assets/hero-st-petersburg.jpg",
       "Saint Petersburg": "assets/hero-st-petersburg.jpg",
       "Puerto Costa Maya": "assets/hero-costa-maya.jpg",
-      "Costa Maya": "assets/hero-costa-maya.jpg"
+      "Costa Maya": "assets/hero-costa-maya.jpg",
+      "Boston": "assets/hero-boston.jpg",
+      "Fly home": "assets/hero-boston.jpg",
+      "Los Angeles": "assets/hero-los-angeles.jpg",
+      "Ensenada": "assets/hero-ensenada.jpg"
     };
     // STOP_HEROES is the same mapping keyed by CURRENT_TRIP_STOPS names
     // (defined below): heroFromStops uses it to resolve the hero PHOTO
@@ -114,7 +118,12 @@ try {
       "Estero, Florida": "assets/hero-estero.jpg",
       "Siesta Key, Florida": "assets/hero-siesta-key.jpg",
       "St Petersburg, Florida": "assets/hero-st-petersburg.jpg",
-      "Puerto Costa Maya, Mexico": "assets/hero-costa-maya.jpg"
+      "Puerto Costa Maya, Mexico": "assets/hero-costa-maya.jpg",
+      "Boston, Massachusetts": "assets/hero-boston.jpg",
+      "Los Angeles": "assets/hero-los-angeles.jpg",
+      "Los Angeles, California": "assets/hero-los-angeles.jpg",
+      "Ensenada": "assets/hero-ensenada.jpg",
+      "Ensenada, Mexico": "assets/hero-ensenada.jpg"
     };
     const PLAN_HEROES = {
       "Cinque Terre": "assets/hero-cinque-terre.jpg",
@@ -158,7 +167,10 @@ try {
       "assets/hero-costa-maya.jpg": { text: "Photo: Juan Ortega, CC BY 3.0 (BlueKay Beach, Mahahual)", url: "https://commons.wikimedia.org/wiki/File:BlueKay_Beach_en_Mahahual,_Mexico_(http-www.bluekaymahahual.com)_-_panoramio_(2).jpg" },
       "assets/hero-estero.jpg": { text: "Photo: Dominic Sherony, CC BY-SA 2.0 (Estero Bay)", url: "https://commons.wikimedia.org/wiki/File:Estero_Bay_(3483391775).jpg" },
       "assets/hero-st-petersburg.jpg": { text: "Photo: Andrew Heneen, CC BY 4.0 (the St Petersburg skyline at sunrise)", url: "https://commons.wikimedia.org/wiki/File:St._Petersburg_Florida_skyline_at_sunrise_1.jpg" },
-      "assets/hero-siesta-key.jpg": { text: "Photo: 4net, CC BY 3.0 (Siesta Beach, Siesta Key)", url: "https://commons.wikimedia.org/wiki/File:Siesta_Key_Beach._Sarasota_-_panoramio_-_4net_(3).jpg" }
+      "assets/hero-siesta-key.jpg": { text: "Photo: 4net, CC BY 3.0 (Siesta Beach, Siesta Key)", url: "https://commons.wikimedia.org/wiki/File:Siesta_Key_Beach._Sarasota_-_panoramio_-_4net_(3).jpg" },
+      "assets/hero-boston.jpg": { text: "Photo: Ajay Suresh, CC BY 2.0 (the Massachusetts State House, Boston)", url: "https://commons.wikimedia.org/wiki/File:Boston_-Massachusetts_State_House_(48718911666).jpg" },
+      "assets/hero-los-angeles.jpg": { text: "Photo: Gnaphron, CC BY-SA 2.0 (the Hollywood sign, Los Angeles)", url: "https://commons.wikimedia.org/wiki/File:Hollywood_sign_(8485145044).jpg" },
+      "assets/hero-ensenada.jpg": { text: "Photo: Liliana Saeb, CC BY 2.0 (the Ensenada wharf at night)", url: "https://commons.wikimedia.org/wiki/File:Ensenada_Wharf_-_8587861111.jpg" }
     };
 
     (function () {
@@ -484,8 +496,8 @@ try {
       // Fri Dec 11 and Sat Dec 12 were cruising sea days back toward Ft Lauderdale,
       // and Mon Dec 14 and Thu Dec 17 were cruising sea days on
       // the third sailing: sea days get no pin and no stop here, and no
-      // stop is marked "today" on a sea day. Today (Tue Dec 22) is
-      // St Petersburg, on the Florida extension.
+      // stop is marked "today" on a sea day. Today (Wed Dec 23) is
+      // Boston, the fly-home final stop of the trip.
       { name: "Oranjestad, Aruba", detail: "Wed · Dec 9 — Oranjestad, Aruba; sailaway snorkel cruise with BBQ lunch and open bar", lat: 12.519, lng: -70.037, status: "been" },
       { name: "Willemstad, Curaçao", detail: "Thu · Dec 10 — Willemstad, Curaçao; Snorkel the Treasures of Caracas Bay", lat: 12.1224, lng: -68.9335, status: "been" },
       { name: "Ft Lauderdale, Florida", detail: "Sun · Dec 13 — turnaround in Ft Lauderdale; board the third sailing", lat: 26.0919, lng: -80.1143, status: "been" },
@@ -495,8 +507,8 @@ try {
       { name: "Ft Lauderdale, Florida", detail: "Sat · Dec 19 — disembark in Ft Lauderdale; drive to Estero", lat: 26.0919, lng: -80.1143, status: "been" },
       { name: "Estero, Florida", detail: "Sat–Sun · Dec 19–20 — staying with a friend in Estero", lat: 26.4381, lng: -81.8068, status: "been" },
       { name: "Siesta Key, Florida", detail: "Mon · Dec 21 — Siesta Key, then on to St Petersburg", lat: 27.2672, lng: -82.5510, status: "been" },
-      { name: "St Petersburg, Florida", detail: "Mon–Tue · Dec 21–22 — staying with family in St Petersburg", lat: 27.7676, lng: -82.6403, status: "today" },
-      { name: "Boston, Massachusetts", detail: "Wed · Dec 23 — fly home to Boston from Tampa", lat: 42.3601, lng: -71.0589, status: "going" }
+      { name: "St Petersburg, Florida", detail: "Mon–Tue · Dec 21–22 — staying with family in St Petersburg", lat: 27.7676, lng: -82.6403, status: "been" },
+      { name: "Boston, Massachusetts", detail: "Wed · Dec 23 — fly home to Boston from Tampa", lat: 42.3601, lng: -71.0589, status: "today" }
     ];
 
     // PAST_TRIP_ROUTES: the route of every finished trip's detail page —
@@ -922,6 +934,8 @@ try {
       ["Kingstown, St. Vincent", 13.16, -61.2248, 1, "Jan 2028"],
       ["St. George\u2019s, Grenada", 12.0561, -61.7488, 1, "Jan 2028"],
       ["Fort-de-France, Martinique", 14.6037, -61.0662, 1, "Jan 2028"],
+      ["Los Angeles, California", 34.0536, -118.2455, 1, "Mar 2028"],
+      ["Ensenada, Mexico", 31.8643, -116.6145, 1, "Mar 2028"],
       ["Shanghai, China", 31.2304, 121.4737, 1, "Mar 2028"],
       ["Kumamoto (Yatsushiro), Japan", 32.5239, 130.6073, 1, "Mar 2028"],
       ["Kagoshima, Japan", 31.589, 130.5571, 1, "Mar 2028"],
@@ -979,6 +993,7 @@ try {
       "cadiz": ["Cádiz, Spain", 36.5271, -6.2886],
       "dubrovnik": ["Dubrovnik, Croatia", 42.6507, 18.0944],
       "eastham": ["Eastham, Massachusetts", 41.8301, -69.9743],
+      "ensenada": ["Ensenada, Mexico", 31.8643, -116.6145],
       "estero": ["Estero, Florida", 26.4381, -81.8068],
       "falmouth": ["Falmouth, Jamaica", 18.4936, -77.6556],
       "fort-myers": ["Fort Myers, Florida", 26.6406, -81.8723],
@@ -1003,6 +1018,7 @@ try {
       "la-spezia": ["La Spezia, Italy", 44.1025, 9.8241],
       "labadee": ["Labadee, Haiti", 19.7853, -72.2453],
       "lisbon": ["Lisbon, Portugal", 38.7223, -9.1393],
+      "los-angeles": ["Los Angeles, California", 34.0536, -118.2455],
       "lubeck": ["Lübeck, Germany", 53.8663, 10.6808],
       "madrid": ["Madrid, Spain", 40.4168, -3.7038],
       "manarola": ["Manarola, Italy", 44.1075, 9.7301],
@@ -2237,7 +2253,7 @@ try {
             ["Feb 5", "Miami", "Featured dinner at Joe's Stone Crab"],
             ["Feb 7", "Nassau, Bahamas", "Royal Beach Club day pass"],
             ["Feb 9", "Puerto Plata, Dominican Republic", "Isabel de Torres Mountain & Puerto Plata City tour"],
-            ["Feb 11", "Port St. Lucie, Florida", "Off the ship in Miami; drive north to Port St. Lucie — dinner at Texas Roadhouse"],
+            ["Feb 11", "Port St. Lucie, Florida", "Off the ship in Miami; drive north to Port St. Lucie — River Nights in the evening, then dinner at Texas Roadhouse"],
             ["Feb 12", "Port St. Lucie & Stuart, Florida", "Exploring the area — Tradition, the Port District boardwalk and Hutchinson Island, with dinner in downtown Stuart"],
             ["Feb 13–14", "Port St. Lucie & Estero, Florida", "Oxbow Eco-Center trails in the morning, then drive across to Estero — Koreshan State Park on Saturday afternoon and Corkscrew Swamp Sanctuary on Sunday morning, weekend with a friend and Super Bowl Sunday"],
             ["Feb 16", "Nassau, Bahamas", "Royal Beach Club day pass"],
@@ -2497,9 +2513,10 @@ try {
         },
         "japan": {
           title: "Japan",
-          range: "March 10 – May 1, 2028 · 52 days",
+          range: "March 3 – May 1, 2028 · 59 days",
           bookings: [
-            "Positioning: Boston → Seattle (1 night) → Shanghai, arriving Mar 12; 3 nights in Shanghai before boarding",
+            "Positioning: Los Angeles touring weekend (Mar 3–6), then Navigator of the Seas, 4nt Ensenada getaway from Los Angeles (Mar 6–10)",
+            "A night in Los Angeles (Mar 10), then fly to Shanghai arriving Mar 12; 3 nights in Shanghai before boarding",
             "Spectrum of the Seas, 8nt Shanghai → Yokohama — Ocean View with Large Balcony",
             "Tokyo, 5 nights (Mar 23–28) and Kyoto, 4 nights (Mar 28–Apr 1) — peak cherry-blossom season",
             "Voyager of the Seas, 12nt Japan Cherry Blossoms roundtrip — Sunset Balcony",
@@ -2507,7 +2524,9 @@ try {
             "Seattle, 2 nights after disembarking (Apr 29–May 1); fly home May 1"
           ],
           stops: [
-            ["Mar 10", "Seattle", "Fly in from Boston; 1 night — positioning stop en route to Shanghai"],
+            ["Mar 3–5", "Los Angeles", "Touring weekend"],
+            ["Mar 6–10", "Navigator of the Seas", "4nt Ensenada getaway from Los Angeles"],
+            ["Mar 10", "Los Angeles", "Night in Los Angeles before flying to Shanghai"],
             ["Mar 12–14", "Shanghai", "Yu Garden, the Bund & Shanghai Tower"],
             ["Mar 17", "Kumamoto (Yatsushiro)", "Port day"],
             ["Mar 18", "Kagoshima", "Port day"],
