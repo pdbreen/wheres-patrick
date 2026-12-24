@@ -86,7 +86,10 @@ try {
       "Boston": "assets/hero-boston.jpg",
       "Fly home": "assets/hero-boston.jpg",
       "Los Angeles": "assets/hero-los-angeles.jpg",
-      "Ensenada": "assets/hero-ensenada.jpg"
+      "Ensenada": "assets/hero-ensenada.jpg",
+      "Tampa": "assets/hero-tampa.jpg",
+      "Roatán": "assets/hero-roatan.jpg",
+      "Roatan": "assets/hero-roatan.jpg"
     };
     // STOP_HEROES is the same mapping keyed by CURRENT_TRIP_STOPS names
     // (defined below): heroFromStops uses it to resolve the hero PHOTO
@@ -123,7 +126,9 @@ try {
       "Los Angeles": "assets/hero-los-angeles.jpg",
       "Los Angeles, California": "assets/hero-los-angeles.jpg",
       "Ensenada": "assets/hero-ensenada.jpg",
-      "Ensenada, Mexico": "assets/hero-ensenada.jpg"
+      "Ensenada, Mexico": "assets/hero-ensenada.jpg",
+      "Tampa, Florida": "assets/hero-tampa.jpg",
+      "Roatán, Honduras": "assets/hero-roatan.jpg"
     };
     const PLAN_HEROES = {
       "Cinque Terre": "assets/hero-cinque-terre.jpg",
@@ -170,7 +175,9 @@ try {
       "assets/hero-siesta-key.jpg": { text: "Photo: 4net, CC BY 3.0 (Siesta Beach, Siesta Key)", url: "https://commons.wikimedia.org/wiki/File:Siesta_Key_Beach._Sarasota_-_panoramio_-_4net_(3).jpg" },
       "assets/hero-boston.jpg": { text: "Photo: Ajay Suresh, CC BY 2.0 (the Massachusetts State House, Boston)", url: "https://commons.wikimedia.org/wiki/File:Boston_-Massachusetts_State_House_(48718911666).jpg" },
       "assets/hero-los-angeles.jpg": { text: "Photo: Gnaphron, CC BY-SA 2.0 (the Hollywood sign, Los Angeles)", url: "https://commons.wikimedia.org/wiki/File:Hollywood_sign_(8485145044).jpg" },
-      "assets/hero-ensenada.jpg": { text: "Photo: Liliana Saeb, CC BY 2.0 (the Ensenada wharf at night)", url: "https://commons.wikimedia.org/wiki/File:Ensenada_Wharf_-_8587861111.jpg" }
+      "assets/hero-ensenada.jpg": { text: "Photo: Liliana Saeb, CC BY 2.0 (the Ensenada wharf at night)", url: "https://commons.wikimedia.org/wiki/File:Ensenada_Wharf_-_8587861111.jpg" },
+      "assets/hero-tampa.jpg": { text: "Photo: Gregory Urbano, CC BY 2.0 (downtown Tampa across the Hillsborough River)", url: "https://commons.wikimedia.org/wiki/File:Hillsborough_River_Panoramic_(39899012302).jpg" },
+      "assets/hero-roatan.jpg": { text: "Photo: Nosferattus, CC0 (West End, Roatán, from the air)", url: "https://commons.wikimedia.org/wiki/File:Aerial_view_of_West_End,_Roatan.jpg" }
     };
 
     (function () {
@@ -401,7 +408,15 @@ try {
         var el = card.querySelector(".date");
         var m = norm(el ? el.textContent : "").match(/(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\s+(\d{1,2})/);
         if (!m) { return null; }
-        return new Date(new Date().getFullYear(), MONTHS[m[1]], +m[2]);
+        // Cards carry no year: read the date in the year that puts it
+        // nearest today, so January cards viewed in December (the
+        // at-home gap before a January trip) are next year's, not a
+        // stale strip from last January.
+        var now = new Date(); now.setHours(0, 0, 0, 0);
+        var d = new Date(now.getFullYear(), MONTHS[m[1]], +m[2]);
+        if (now - d > 180 * 86400000) { d.setFullYear(d.getFullYear() + 1); }
+        else if (d - now > 180 * 86400000) { d.setFullYear(d.getFullYear() - 1); }
+        return d;
       }
       function titleOf(card) { var h = card.querySelector("h3"); return h ? h.textContent.trim() : ""; }
       function planOf(card) { var p = card.querySelector("p"); return p ? p.textContent : ""; }
@@ -484,31 +499,14 @@ try {
     // trip progresses — move a stop from "going" to "been" as its day
     // passes, and when the trip ends move its route into PAST_TRIP_ROUTES
     // below (all stops there render as visited) and load the next trip.
+    // At home between trips (Dec 24, 2026): the December Caribbean
+    // trip finished Dec 23 and its route moved into PAST_TRIP_ROUTES
+    // below; the January Caribbean trip is not current until it
+    // starts on Jan 2, 2027, so its stops are not loaded here. The
+    // single "today" stop is home, which keeps the hero on the
+    // Boston photo with its Home label.
     const CURRENT_TRIP_STOPS = [
-      { name: "Boston, Massachusetts", detail: "Sat · Nov 28 — the trip begins: fly Boston to Ft Lauderdale (B6 69, 10:10 AM → 1:40 PM)", lat: 42.3601, lng: -71.0589, status: "been" },
-      { name: "Ft Lauderdale, Florida", detail: "Sun · Nov 29 — board Adventure of the Seas in Ft Lauderdale for the first December Caribbean cruise", lat: 26.0919, lng: -80.1143, status: "been" },
-      { name: "Nassau, Bahamas", detail: "Mon · Nov 30 — a beach-club day on Paradise Island", lat: 25.048, lng: -77.3554, status: "been" },
-      { name: "Samaná, Dominican Republic", detail: "Wed · Dec 2 — a beach and snorkeling day in Samaná", lat: 19.2056, lng: -69.3367, status: "been" },
-      { name: "Puerto Plata, Dominican Republic", detail: "Thu · Dec 3 — a beach-club day in Puerto Plata", lat: 19.7935, lng: -70.6871, status: "been" },
-      { name: "Ft Lauderdale, Florida", detail: "Sat · Dec 5 — turnaround in Ft Lauderdale; board the second sailing", lat: 26.0919, lng: -80.1143, status: "been" },
-      { name: "Nassau, Bahamas", detail: "Sun · Dec 6 — the Hero World Challenge final round at Albany Golf Club", lat: 25.048, lng: -77.3554, status: "been" },
-      // Mon Dec 7 and Tue Dec 8 were cruising sea days toward Aruba,
-      // Fri Dec 11 and Sat Dec 12 were cruising sea days back toward Ft Lauderdale,
-      // and Mon Dec 14 and Thu Dec 17 were cruising sea days on
-      // the third sailing: sea days get no pin and no stop here, and no
-      // stop is marked "today" on a sea day. Today (Wed Dec 23) is
-      // Boston, the fly-home final stop of the trip.
-      { name: "Oranjestad, Aruba", detail: "Wed · Dec 9 — Oranjestad, Aruba; sailaway snorkel cruise with BBQ lunch and open bar", lat: 12.519, lng: -70.037, status: "been" },
-      { name: "Willemstad, Curaçao", detail: "Thu · Dec 10 — Willemstad, Curaçao; Snorkel the Treasures of Caracas Bay", lat: 12.1224, lng: -68.9335, status: "been" },
-      { name: "Ft Lauderdale, Florida", detail: "Sun · Dec 13 — turnaround in Ft Lauderdale; board the third sailing", lat: 26.0919, lng: -80.1143, status: "been" },
-      { name: "Cozumel, Mexico", detail: "Tue · Dec 15 — Cozumel, Mexico", lat: 20.5103, lng: -86.9493, status: "been" },
-      { name: "Puerto Costa Maya, Mexico", detail: "Wed · Dec 16 — Puerto Costa Maya, Mexico", lat: 18.7328, lng: -87.6915, status: "been" },
-      { name: "Nassau, Bahamas", detail: "Fri · Dec 18 — Nassau, Bahamas", lat: 25.048, lng: -77.3554, status: "been" },
-      { name: "Ft Lauderdale, Florida", detail: "Sat · Dec 19 — disembark in Ft Lauderdale; drive to Estero", lat: 26.0919, lng: -80.1143, status: "been" },
-      { name: "Estero, Florida", detail: "Sat–Sun · Dec 19–20 — staying with a friend in Estero", lat: 26.4381, lng: -81.8068, status: "been" },
-      { name: "Siesta Key, Florida", detail: "Mon · Dec 21 — Siesta Key, then on to St Petersburg", lat: 27.2672, lng: -82.5510, status: "been" },
-      { name: "St Petersburg, Florida", detail: "Mon–Tue · Dec 21–22 — staying with family in St Petersburg", lat: 27.7676, lng: -82.6403, status: "been" },
-      { name: "Boston, Massachusetts", detail: "Wed · Dec 23 — fly home to Boston from Tampa", lat: 42.3601, lng: -71.0589, status: "today" }
+      { name: "Boston, Massachusetts", detail: "Thu · Dec 24 — home between trips; the next trip starts Jan 2, 2027", lat: 42.3601, lng: -71.0589, status: "today" }
     ];
 
     // PAST_TRIP_ROUTES: the route of every finished trip's detail page —
@@ -522,13 +520,7 @@ try {
     // counters in the markup count the places (the distinct entries in
     // this list), not the calls.
     const PAST_TRIP_ROUTES = {
-      // Note: the current trip (december-caribbean-nov-dec-2026,
-      // Caribbean) is NOT in this table. Its page carries
-      // [data-current-trip-map] and is rendered from
-      // CURRENT_TRIP_STOPS with the same been / today / going markers,
-      // solid + dashed route lines, key and totals as the home page's
-      // "The current trip, mapped" section. Only when the trip ends
-      // should its full route move into this table.
+      "december-caribbean-nov-dec-2026": [{ name: "Boston, Massachusetts", lat: 42.3601, lng: -71.0589 }, { name: "Ft Lauderdale, Florida", lat: 26.0919, lng: -80.1143 }, { name: "Nassau, Bahamas", lat: 25.048, lng: -77.3554 }, { name: "Samaná, Dominican Republic", lat: 19.2056, lng: -69.3367 }, { name: "Puerto Plata, Dominican Republic", lat: 19.7935, lng: -70.6871 }, { name: "Ft Lauderdale, Florida", lat: 26.0919, lng: -80.1143 }, { name: "Nassau, Bahamas", lat: 25.048, lng: -77.3554 }, { name: "Oranjestad, Aruba", lat: 12.519, lng: -70.037 }, { name: "Willemstad, Curaçao", lat: 12.1224, lng: -68.9335 }, { name: "Ft Lauderdale, Florida", lat: 26.0919, lng: -80.1143 }, { name: "Cozumel, Mexico", lat: 20.5103, lng: -86.9493 }, { name: "Puerto Costa Maya, Mexico", lat: 18.7328, lng: -87.6915 }, { name: "Nassau, Bahamas", lat: 25.048, lng: -77.3554 }, { name: "Ft Lauderdale, Florida", lat: 26.0919, lng: -80.1143 }, { name: "Estero, Florida", lat: 26.4381, lng: -81.8068 }, { name: "Siesta Key, Florida", lat: 27.2672, lng: -82.5510 }, { name: "St Petersburg, Florida", lat: 27.7676, lng: -82.6403 }, { name: "Boston, Massachusetts", lat: 42.3601, lng: -71.0589 }],
       "jj-wedding-nov-2026": [{ name: "Boston, Massachusetts", lat: 42.3601, lng: -71.0589 }, { name: "Seattle, Washington", lat: 47.6062, lng: -122.3321 }, { name: "Redmond, Washington", lat: 47.6740, lng: -122.1215 }, { name: "Boston, Massachusetts", lat: 42.3601, lng: -71.0589 }],
       "venice-transatlantic": [{ name: "Boston, Massachusetts", lat: 42.3601, lng: -71.0589 }, { name: "Madrid, Spain", lat: 40.4168, lng: -3.7038 }, { name: "Venice, Italy", lat: 45.4408, lng: 12.3155 }, { name: "Ravenna, Italy", lat: 44.4184, lng: 12.2035 }, { name: "Kotor, Montenegro", lat: 42.4247, lng: 18.7712 }, { name: "Santorini, Greece", lat: 36.4618, lng: 25.3760 }, { name: "Athens (Piraeus), Greece", lat: 37.9429, lng: 23.6469 }, { name: "Split, Croatia", lat: 43.5081, lng: 16.4402 }, { name: "Civitavecchia (Rome), Italy", lat: 42.0956, lng: 11.7879 }, { name: "Messina, Sicily, Italy", lat: 38.1937, lng: 15.5542 }, { name: "Mykonos, Greece", lat: 37.4467, lng: 25.3289 }, { name: "Naples, Italy", lat: 40.8518, lng: 14.2681 }, { name: "La Spezia, Italy", lat: 44.1025, lng: 9.8241 }, { name: "Barcelona, Spain", lat: 41.3874, lng: 2.1686 }, { name: "Cartagena, Spain", lat: 37.6257, lng: -0.9966 }, { name: "Lisbon, Portugal", lat: 38.7223, lng: -9.1393 }, { name: "Ponta Delgada, Azores, Portugal", lat: 37.7394, lng: -25.6687 }, { name: "Cape Liberty (Bayonne), New Jersey", lat: 40.6650, lng: -74.1130 }, { name: "Port Canaveral, Florida", lat: 28.4077, lng: -80.5985 }, { name: "Perfect Day at CocoCay, Bahamas", lat: 25.8172, lng: -77.9375 }, { name: "Nassau, Bahamas", lat: 25.0480, lng: -77.3554 }, { name: "Cape Liberty (Bayonne), New Jersey", lat: 40.6650, lng: -74.1130 }, { name: "Boston, Massachusetts", lat: 42.3601, lng: -71.0589 }],
       "spain-transatlantic-jul-aug-2026": [{ name: "Madrid, Spain", lat: 40.4168, lng: -3.7038 }, { name: "Barcelona, Spain", lat: 41.3874, lng: 2.1686 }, { name: "Palma de Mallorca, Spain", lat: 39.5696, lng: 2.6502 }, { name: "Cartagena, Spain", lat: 37.6257, lng: -0.9966 }, { name: "M\u00e1laga, Spain", lat: 36.7213, lng: -4.4214 }, { name: "C\u00e1diz, Spain", lat: 36.5271, lng: -6.2886 }, { name: "Orlando, Florida", lat: 28.5383, lng: -81.3792 }, { name: "Port Canaveral, Florida", lat: 28.4103, lng: -80.6188 }, { name: "Nassau, Bahamas", lat: 25.048, lng: -77.3554 }, { name: "Perfect Day at CocoCay, Bahamas", lat: 25.8172, lng: -77.9375 }, { name: "Port Canaveral, Florida", lat: 28.4103, lng: -80.6188 }, { name: "San Juan, Puerto Rico", lat: 18.4655, lng: -66.1057 }, { name: "Tortola, British Virgin Islands", lat: 18.4236, lng: -64.6185 }, { name: "Philipsburg, St. Maarten", lat: 18.0237, lng: -63.0458 }, { name: "St. John\u2019s, Antigua", lat: 17.1274, lng: -61.8468 }, { name: "Basseterre, St. Kitts", lat: 17.3026, lng: -62.7177 }, { name: "St. Croix, US Virgin Islands", lat: 17.7125, lng: -64.8814 }, { name: "San Juan, Puerto Rico", lat: 18.4655, lng: -66.1057 }, { name: "Charlotte Amalie, St. Thomas", lat: 18.3419, lng: -64.9307 }, { name: "St. Croix, US Virgin Islands", lat: 17.7125, lng: -64.8814 }, { name: "Philipsburg, St. Maarten", lat: 18.0237, lng: -63.0458 }, { name: "St. John\u2019s, Antigua", lat: 17.1274, lng: -61.8468 }, { name: "Roseau, Dominica", lat: 15.3017, lng: -61.388 }, { name: "San Juan, Puerto Rico", lat: 18.4655, lng: -66.1057 }],
@@ -814,6 +806,7 @@ try {
     // the index; without one it is reported in the console and
     // left unpinned rather than guessed at.
     var WORLD_TRIP_LABELS = {
+      "december-caribbean-nov-dec-2026": ["Caribbean · Nov–Dec 2026", "2026-12-23"],
       "spain-transatlantic-jul-aug-2026": ["Spain & Transatlantic · Jul–Aug 2026", "2026-08-29"],
       "cape-cod-jul-2026": ["Annual Summer Vacation 2026 · Jul 2026", "2026-07-18"],
       "bayonne-miami-sep-2026": ["New England, Bermuda & Virgin Voyages · Sep 2026", "2026-09-28"],
@@ -847,8 +840,8 @@ try {
       ["Puerto Plata, Dominican Republic", 19.7935, -70.6871, 1, "Feb 2027"],
       ["Oranjestad, Aruba", 12.519, -70.037, 1, "Jan 2028"],
       ["Willemstad, Cura\u00e7ao", 12.1224, -68.9335, 1, "Jan 2028"],
-      ["Cozumel, Mexico", 20.5103, -86.9493, 2, "Nov 2027"],
-      ["Puerto Costa Maya, Mexico", 18.7328, -87.6915, 2, "Nov 2027"],
+      ["Cozumel, Mexico", 20.5103, -86.9493, 3, "Jun 2027"],
+      ["Puerto Costa Maya, Mexico", 18.7328, -87.6915, 3, "Jun 2027"],
       ["Cape Liberty (Bayonne), New Jersey", 40.665, -74.113, 1, "Jan 2027"],
       ["Philipsburg, St. Maarten", 18.0237, -63.0458, 3, "Jan 2027"],
       ["St. John\u2019s, Antigua", 17.1274, -61.8468, 3, "Jan 2027"],
@@ -900,6 +893,7 @@ try {
       ["Port Canaveral, Florida", 28.4103, -80.6188, 1, "Jun 2027"],
       ["Key West, Florida", 24.5551, -81.78, 1, "Jun 2027"],
       ["Bimini, Bahamas", 25.7275, -79.2976, 1, "Jun 2027"],
+      ["Roat\u00e1n, Honduras", 16.3239, -86.5363, 1, "Jun 2027"],
       ["Scituate, Massachusetts", 42.1956, -70.7263, 1, "Jul 2027"],
       ["Fairbanks, Alaska", 64.8378, -147.7164, 1, "Aug 2027"],
       ["Denali, Alaska", 63.7, -148.88, 1, "Aug 2027"],
@@ -923,7 +917,7 @@ try {
       ["Panama Canal, Panama", 9.27, -79.92, 1, "Oct 2027"],
       ["Cartagena, Colombia", 10.4236, -75.5512, 1, "Oct 2027"],
       ["George Town, Grand Cayman", 19.2866, -81.3749, 2, "Oct 2027"],
-      ["Tampa, Florida", 27.9506, -82.4572, 1, "Oct 2027"],
+      ["Tampa, Florida", 27.9506, -82.4572, 2, "Jun 2027"],
       ["Houston, Texas", 29.7604, -95.3698, 1, "Nov 2027"],
       ["Galveston, Texas", 29.3013, -94.7977, 1, "Nov 2027"],
       ["New Orleans, Louisiana", 29.9511, -90.0715, 1, "Dec 2027"],
@@ -1129,7 +1123,10 @@ try {
       // entries group under "view-main", exactly as the counters
       // group them) and count one visit per unbroken run of
       // consecutive days within a trip.
-      var WORLD_CURRENT_TRIP = "december-caribbean-nov-dec-2026";
+      // At home between trips: no current trip (the December
+      // Caribbean finished Dec 23, 2026), so its entries group
+      // under their own trip id like every past trip.
+      var WORLD_CURRENT_TRIP = "";
       var dataReady = false, dataTimer = null;
       function isoDayNum(iso) {
         var p = String(iso || "").split("-");
@@ -2140,23 +2137,27 @@ try {
       //            icon's tooltip.
       // WHEN A SAILING ENDS: delete its entry — past sailings get
       // no icon.
-      // Verified Dec 16, 2026 against the loyalty tracker, after
-      // Celebrity Reflection (Jun 21–25, 2027) was added to the
-      // Grandeur & Star trip — its points pull the 1,050 block
-      // forward to Liberty (Nov 2027) and the 1,190 block to
-      // Voyager's Japan Cherry Blossoms sailing (Apr 2028); these
-      // are the only future sailings that earn a block.
+      // Verified Dec 24, 2026 against the loyalty tracker, after
+      // Enchantment of the Seas (Jun 26–Jul 3, 2027, solo Junior
+      // Suite, +21 points) joined the Grandeur & Star trip. The
+      // chain then runs 905 before Enchantment → 926 (910 block on
+      // Enchantment), 968 → 982 on Serenade's Alaska Inside Passage
+      // (980), 1040 → 1068 on Explorer's transatlantic (1050, also
+      // free cruise #2), 1106 → 1122 on Legend's 8nt (1120),
+      // 1176 → 1192 on Spectrum (1190) and 1216 → 1264 on Voyager's
+      // Yokohama → Seattle sailing (1260); these are the only
+      // future sailings that earn a block.
       // ==========================================================
       var CRYSTAL_BLOCK_SAILINGS = [
         { trip: "january-caribbean", match: ["Odyssey of the Seas", "Eastern Caribbean"], points: 700, note: "also Pinnacle Club + free cruise #1", sailing: "Odyssey of the Seas, Eastern Caribbean, Jan 3–14, 2027" },
         { trip: "australia", match: ["Celebrity Edge", "New Zealand"], points: 770, note: "", sailing: "Celebrity Edge, New Zealand, Mar 13–24, 2027" },
         { trip: "australia", match: ["Quantum of the Seas", "transpacific"], points: 840, note: "", sailing: "Quantum of the Seas, Transpacific, Apr 11–May 3, 2027" },
-        { trip: "alaska-panama-canal", match: ["Anthem of the Seas", "Southbound Alaska & Hubbard Glacier —"], points: 910, note: "", sailing: "Anthem of the Seas, Alaska Southbound, Aug 27–Sep 3, 2027" },
-        { trip: "alaska-panama-canal", match: ["Serenade of the Seas", "Panama Canal"], points: 980, note: "", sailing: "Serenade of the Seas, Panama Canal, Oct 7–22, 2027" },
-        { trip: "liberty-mariner", match: ["Liberty of the Seas", "5nt Western Caribbean"], points: 1050, note: "also free cruise #2", sailing: "Liberty of the Seas, Western Caribbean, Nov 27–Dec 2, 2027" },
-        { trip: "legend-vision", match: ["Vision of the Seas", "Jan 23–30"], points: 1120, note: "", sailing: "Vision of the Seas, Southern Caribbean, Jan 23–30, 2028" },
-        { trip: "japan", match: ["Voyager of the Seas", "Japan Cherry Blossoms"], points: 1190, note: "", sailing: "Voyager of the Seas, Japan Cherry Blossoms, Apr 1–13, 2028" },
-        { trip: "iceland-greenland", match: ["Jewel of the Seas", "Copenhagen → Boston"], points: 1260, note: "", sailing: "Jewel of the Seas, Iceland & Greenland, Aug 29–Sep 15, 2028" }
+        { trip: "grandeur-star", match: ["Enchantment of the Seas", "7nt Western Caribbean"], points: 910, note: "", sailing: "Enchantment of the Seas, Western Caribbean, Jun 26–Jul 3, 2027" },
+        { trip: "alaska-panama-canal", match: ["Serenade of the Seas", "Alaska Inside Passage"], points: 980, note: "", sailing: "Serenade of the Seas, Alaska Inside Passage, Sep 19–26, 2027" },
+        { trip: "alaska-panama-canal", match: ["Explorer of the Seas", "Spain & Morocco Transatlantic"], points: 1050, note: "also free cruise #2", sailing: "Explorer of the Seas, Transatlantic, Nov 1–15, 2027" },
+        { trip: "legend-vision", match: ["Legend of the Seas", "8nt Southern Caribbean"], points: 1120, note: "", sailing: "Legend of the Seas, Southern Caribbean, Jan 8–16, 2028" },
+        { trip: "japan", match: ["Spectrum of the Seas", "Shanghai → Yokohama"], points: 1190, note: "", sailing: "Spectrum of the Seas, Shanghai → Yokohama, Mar 15–23, 2028" },
+        { trip: "japan", match: ["Voyager of the Seas", "Yokohama → Seattle"], points: 1260, note: "", sailing: "Voyager of the Seas, Yokohama → Seattle, Apr 13–29, 2028" }
       ];
       function crystalFor(tripKey, bookingText) {
         for (var i = 0; i < CRYSTAL_BLOCK_SAILINGS.length; i++) {
@@ -2322,7 +2323,7 @@ try {
         },
         "grandeur-star": {
           title: "Grandeur & Star",
-          range: "June 4 – 26, 2027 · 22 nights",
+          range: "June 4 – July 3, 2027 · 29 nights",
           bookings: [
             "Delta Boston → San Juan (Jun 4); Coral Princess Hotel, San Juan — 1 night",
             "Grandeur of the Seas, 7nt Southern Caribbean from San Juan (Jun 5–12) — Spacious Ocean View Balcony",
@@ -2331,7 +2332,8 @@ try {
             "Star of the Seas, 7nt Eastern Caribbean from Port Canaveral (Jun 13–20) — Ocean View",
             "Transfer to Orlando, then Brightline to Ft Lauderdale (Jun 20); Tru by Hilton Ft Lauderdale Downtown — 1 night",
             "Celebrity Reflection, 4nt Key West & Bahamas from Ft Lauderdale (Jun 21–25) — Veranda",
-            "Amtrak Ft Lauderdale → Tampa (Jun 25); Hampton Inn Tampa Downtown Channel District — 1 night"
+            "Amtrak Ft Lauderdale → Tampa (Jun 25); Hampton Inn Tampa Downtown Channel District — 1 night",
+            "Enchantment of the Seas, 7nt Western Caribbean from Tampa (Jun 26–Jul 3) — Junior Suite"
           ],
           stops: [
             ["Jun 4", "San Juan, Puerto Rico", "Fly in from Boston; night at the Coral Princess Hotel"],
@@ -2352,9 +2354,16 @@ try {
             ["Jun 20", "Port Canaveral → Ft Lauderdale", "Disembark; transfer to Orlando and the Brightline train south; night at the Tru by Hilton Ft Lauderdale Downtown, dinner at American Social on Las Olas"],
             ["Jun 21", "Ft Lauderdale, Florida", "Board Celebrity Reflection"],
             ["Jun 22", "At sea", "Sea day"],
-            ["Jun 23", "Key West, Florida", "Port day"],
-            ["Jun 24", "Bimini, Bahamas", "Port day"],
-            ["Jun 25", "Ft Lauderdale → Tampa", "Disembark; Amtrak across Florida to Tampa; night at the Hampton Inn Tampa Downtown Channel District"]
+            ["Jun 23", "Key West, Florida", "Self-guided Old Town walk — Hemingway Home, Blue Heaven lunch and the Truman Little White House"],
+            ["Jun 24", "Bimini, Bahamas", "Resorts World Bimini beach day pass"],
+            ["Jun 25", "Ft Lauderdale → Tampa", "Disembark; Amtrak across Florida to Tampa; night at the Hampton Inn Tampa Downtown Channel District"],
+            ["Jun 26", "Tampa, Florida", "Board Enchantment of the Seas"],
+            ["Jun 27", "At sea", "Sea day"],
+            ["Jun 28", "Costa Maya, Mexico", "Port day"],
+            ["Jun 29", "Cozumel, Mexico", "Port day"],
+            ["Jun 30", "Roatán, Honduras", "Port day"],
+            ["Jul 1–2", "At sea", "Two sea days"],
+            ["Jul 3", "Tampa, Florida", "Disembark"]
           ]
         },
         "annual-summer-vacation": {
@@ -2394,33 +2403,33 @@ try {
             ["Aug 25–26", "Anchorage", "Anchorage Museum, Alaska Native Heritage Center & the Coastal Trail"],
             ["Aug 27", "Seward", "Train in by late morning; board Anthem of the Seas"],
             ["Aug 28", "Hubbard Glacier", "Scenic cruising"],
-            ["Aug 29", "Juneau", "Self-guided downtown walk — Mount Roberts Tramway & Deckhand Dave's"],
-            ["Aug 30", "Skagway", "Self-guided gold-rush town walk"],
-            ["Aug 31", "Icy Strait Point", "Port day"],
-            ["Sep 1", "Ketchikan", "Self-guided waterfront walk"],
+            ["Aug 29", "Juneau", "Mount Roberts Trail hike, then lunch at Deckhand Dave's"],
+            ["Aug 30", "Skagway", "Icy Lake & Upper Reid Falls hike"],
+            ["Aug 31", "Icy Strait Point", "Spasski River bear search"],
+            ["Sep 1", "Ketchikan", "Wildlife Safari van tour"],
             ["Sep 2", "Inside Passage", "Scenic cruising"],
             ["Sep 3", "Vancouver", "Same-day turnaround — board Anthem of the Seas northbound"],
             ["Sep 4–5", "At sea", "Two days cruising"],
-            ["Sep 6", "Ketchikan (Ward Cove)", "Port day"],
+            ["Sep 6", "Ketchikan (Ward Cove)", "Self-guided waterfront walk"],
             ["Sep 7", "Sitka", "Marine Expedition Vessel & Fin Island Lodge, with lunch at the lodge"],
-            ["Sep 8", "Skagway", "Self-guided gold-rush town walk"],
+            ["Sep 8", "Skagway", "Lower Dewey Lake hike"],
             ["Sep 9", "Hubbard Glacier", "Scenic cruising"],
             ["Sep 10", "Seward", "Same-day turnaround — board Anthem of the Seas southbound"],
-            ["Sep 11", "Hubbard Glacier", "Scenic cruising"],
+            ["Sep 11", "Hubbard Glacier", "Wilderness Explorer excursion among the ice"],
             ["Sep 12", "Juneau", "Self-guided downtown walk"],
             ["Sep 13", "Skagway", "Self-guided gold-rush town walk"],
-            ["Sep 14", "Icy Strait Point", "Port day"],
+            ["Sep 14", "Icy Strait Point", "Sky Peak Gondola & Hoonah town walk"],
             ["Sep 15", "Ketchikan", "Self-guided waterfront walk"],
             ["Sep 16", "At sea", "Day cruising"],
             ["Sep 17–19", "Vancouver", "Two nights at the Vancouver Marriott Pinnacle Downtown between the Anthem and Serenade sailings; board Serenade of the Seas Sep 19"],
             ["Sep 20", "Inside Passage", "Scenic cruising"],
             ["Sep 21", "Sitka", "Discover Fortress of the Bear"],
             ["Sep 22", "Juneau", "Third Juneau call of the trip — port day"],
-            ["Sep 23", "Ketchikan", "Fourth Ketchikan call of the trip — port day"],
-            ["Sep 24", "Prince Rupert, British Columbia", "Port day"],
+            ["Sep 23", "Ketchikan", "Evening town walk & dinner ashore"],
+            ["Sep 24", "Prince Rupert, British Columbia", "Self-guided town walk; halibut & chips at Dolly's"],
             ["Sep 26", "Vancouver", "Turn-around day — straight onto the Pacific Coastal sailing, same ship"],
-            ["Sep 28", "Astoria, Oregon", "Port day on the Columbia River"],
-            ["Sep 30–Oct 1", "San Francisco", "Overnight in port"],
+            ["Sep 28", "Astoria, Oregon", "Self-guided town walk; lunch at the Bowpicker"],
+            ["Sep 30–Oct 1", "San Francisco", "Two-day self-guided city walk"],
             ["Oct 3–6", "San Diego", "Old Town, Balboa Park, Cabrillo, the USS Midway & Coronado"],
             ["Oct 7", "San Diego", "Board Serenade of the Seas for the Panama Canal sailing"],
             ["Oct 10", "Puerto Vallarta, Mexico", "Self-guided Malecón & Zona Romántica day"],
@@ -2436,11 +2445,11 @@ try {
             ["Oct 29", "Perfect Day at CocoCay", "Hideaway Beach day pass"],
             ["Oct 30–31", "Miami → Barcelona", "Disembark Hero of the Seas; overnight Iberia flight to Barcelona; night at the H10 Racó del Pi"],
             ["Nov 1", "Barcelona, Spain", "Board Explorer of the Seas for the transatlantic crossing"],
-            ["Nov 2", "Palma de Mallorca, Spain", "Port day"],
-            ["Nov 3", "Alicante, Spain", "Port day"],
-            ["Nov 4", "Cartagena, Spain", "Port day"],
+            ["Nov 2", "Palma de Mallorca, Spain", "Cathedral & old town walk"],
+            ["Nov 3", "Alicante, Spain", "Santa Bárbara Castle & old town walk"],
+            ["Nov 4", "Cartagena, Spain", "Roman sights & a café asiático"],
             ["Nov 5", "Málaga, Spain", "Port day"],
-            ["Nov 6", "Tangier, Morocco", "Port day"],
+            ["Nov 6", "Tangier, Morocco", "Best of Tangier ship tour"],
             ["Nov 7–14", "At sea", "Transatlantic crossing"],
             ["Nov 15", "Ft Lauderdale, Florida", "Disembark; Delta nonstop home to Boston"]
           ]
@@ -2461,7 +2470,7 @@ try {
             ["Nov 29", "Cozumel, Mexico", "In port 8:00 AM–6:00 PM"],
             ["Nov 30", "Puerto Costa Maya, Mexico", "In port 7:00 AM–2:00 PM"],
             ["Dec 2", "Galveston → New Orleans", "Disembark; afternoon flight — French Quarter walk & featured dinner at the Gumbo Shop"],
-            ["Dec 3", "New Orleans", "Café du Monde beignets, featured lunch at Dooky Chase's, Garden District walk"],
+            ["Dec 3", "New Orleans", "Café du Monde beignets, featured lunch at Dooky Chase's, Garden District walk, Frenchmen Street & Snug Harbor in the evening"],
             ["Dec 4", "New Orleans", "Morning in the Quarter; board Mariner of the Seas"],
             ["Dec 6", "Cozumel, Mexico", "In port 7:00 AM–5:00 PM"],
             ["Dec 7", "Puerto Costa Maya, Mexico", "In port 8:00 AM–5:00 PM"],
