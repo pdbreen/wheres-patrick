@@ -89,7 +89,11 @@ try {
       "Ensenada": "assets/hero-ensenada.jpg",
       "Tampa": "assets/hero-tampa.jpg",
       "Roatán": "assets/hero-roatan.jpg",
-      "Roatan": "assets/hero-roatan.jpg"
+      "Roatan": "assets/hero-roatan.jpg",
+      "Belize City": "assets/hero-belize-city.jpg",
+      "George Town": "assets/hero-grand-cayman.jpg",
+      "Grand Cayman": "assets/hero-grand-cayman.jpg",
+      "Falmouth": "assets/hero-falmouth.jpg"
     };
     // STOP_HEROES is the same mapping keyed by CURRENT_TRIP_STOPS names
     // (defined below): heroFromStops uses it to resolve the hero PHOTO
@@ -128,7 +132,10 @@ try {
       "Ensenada": "assets/hero-ensenada.jpg",
       "Ensenada, Mexico": "assets/hero-ensenada.jpg",
       "Tampa, Florida": "assets/hero-tampa.jpg",
-      "Roatán, Honduras": "assets/hero-roatan.jpg"
+      "Roatán, Honduras": "assets/hero-roatan.jpg",
+      "Belize City, Belize": "assets/hero-belize-city.jpg",
+      "George Town, Grand Cayman": "assets/hero-grand-cayman.jpg",
+      "Falmouth, Jamaica": "assets/hero-falmouth.jpg"
     };
     const PLAN_HEROES = {
       "Cinque Terre": "assets/hero-cinque-terre.jpg",
@@ -177,7 +184,10 @@ try {
       "assets/hero-los-angeles.jpg": { text: "Photo: Gnaphron, CC BY-SA 2.0 (the Hollywood sign, Los Angeles)", url: "https://commons.wikimedia.org/wiki/File:Hollywood_sign_(8485145044).jpg" },
       "assets/hero-ensenada.jpg": { text: "Photo: Liliana Saeb, CC BY 2.0 (the Ensenada wharf at night)", url: "https://commons.wikimedia.org/wiki/File:Ensenada_Wharf_-_8587861111.jpg" },
       "assets/hero-tampa.jpg": { text: "Photo: Gregory Urbano, CC BY 2.0 (downtown Tampa across the Hillsborough River)", url: "https://commons.wikimedia.org/wiki/File:Hillsborough_River_Panoramic_(39899012302).jpg" },
-      "assets/hero-roatan.jpg": { text: "Photo: Nosferattus, CC0 (West End, Roatán, from the air)", url: "https://commons.wikimedia.org/wiki/File:Aerial_view_of_West_End,_Roatan.jpg" }
+      "assets/hero-roatan.jpg": { text: "Photo: Nosferattus, CC0 (West End, Roatán, from the air)", url: "https://commons.wikimedia.org/wiki/File:Aerial_view_of_West_End,_Roatan.jpg" },
+      "assets/hero-belize-city.jpg": { text: "Photo: Haakon S. Krohn, CC BY-SA 3.0 (the Swing Bridge, Belize City)", url: "https://commons.wikimedia.org/wiki/File:Swing_Bridge_Belize_City.jpg" },
+      "assets/hero-grand-cayman.jpg": { text: "Photo: Coolcaesar, CC BY 4.0 (Seven Mile Beach, Grand Cayman)", url: "https://commons.wikimedia.org/wiki/File:Seven_Mile_Beach_Facing_North.jpg" },
+      "assets/hero-falmouth.jpg": { text: "Photo: Sunnya343, CC BY-SA 4.0 (the Port of Falmouth, Jamaica)", url: "https://commons.wikimedia.org/wiki/File:Port_of_Falmouth_viewed_from_cruise_ship,_Apr_2014.jpg" }
     };
 
     (function () {
@@ -499,14 +509,14 @@ try {
     // trip progresses — move a stop from "going" to "been" as its day
     // passes, and when the trip ends move its route into PAST_TRIP_ROUTES
     // below (all stops there render as visited) and load the next trip.
-    // At home between trips (Dec 24, 2026): the December Caribbean
+    // At home between trips (Dec 25, 2026): the December Caribbean
     // trip finished Dec 23 and its route moved into PAST_TRIP_ROUTES
     // below; the January Caribbean trip is not current until it
     // starts on Jan 2, 2027, so its stops are not loaded here. The
     // single "today" stop is home, which keeps the hero on the
     // Boston photo with its Home label.
     const CURRENT_TRIP_STOPS = [
-      { name: "Boston, Massachusetts", detail: "Thu · Dec 24 — home between trips; the next trip starts Jan 2, 2027", lat: 42.3601, lng: -71.0589, status: "today" }
+      { name: "Boston, Massachusetts", detail: "Fri · Dec 25 — home between trips; the next trip starts Jan 2, 2027", lat: 42.3601, lng: -71.0589, status: "today" }
     ];
 
     // PAST_TRIP_ROUTES: the route of every finished trip's detail page —
@@ -2333,7 +2343,8 @@ try {
             "Transfer to Orlando, then Brightline to Ft Lauderdale (Jun 20); Tru by Hilton Ft Lauderdale Downtown — 1 night",
             "Celebrity Reflection, 4nt Key West & Bahamas from Ft Lauderdale (Jun 21–25) — Veranda",
             "Amtrak Ft Lauderdale → Tampa (Jun 25); Hampton Inn Tampa Downtown Channel District — 1 night",
-            "Enchantment of the Seas, 7nt Western Caribbean from Tampa (Jun 26–Jul 3) — Junior Suite"
+            "Enchantment of the Seas, 7nt Western Caribbean from Tampa (Jun 26–Jul 3) — Junior Suite",
+            "Flight home Tampa → Boston (Jul 3)"
           ],
           stops: [
             ["Jun 4", "San Juan, Puerto Rico", "Fly in from Boston; night at the Coral Princess Hotel"],
@@ -2359,11 +2370,11 @@ try {
             ["Jun 25", "Ft Lauderdale → Tampa", "Disembark; Amtrak across Florida to Tampa; night at the Hampton Inn Tampa Downtown Channel District"],
             ["Jun 26", "Tampa, Florida", "Board Enchantment of the Seas"],
             ["Jun 27", "At sea", "Sea day"],
-            ["Jun 28", "Costa Maya, Mexico", "Port day"],
-            ["Jun 29", "Cozumel, Mexico", "Port day"],
-            ["Jun 30", "Roatán, Honduras", "Port day"],
+            ["Jun 28", "Costa Maya, Mexico", "Beach Break with Open Bar"],
+            ["Jun 29", "Cozumel, Mexico", "Chankanaab day pass & manatee encounter"],
+            ["Jun 30", "Roatán, Honduras", "Sol y Mar beach escape"],
             ["Jul 1–2", "At sea", "Two sea days"],
-            ["Jul 3", "Tampa, Florida", "Disembark"]
+            ["Jul 3", "Tampa, Florida", "Disembark Enchantment of the Seas; fly home to Boston"]
           ]
         },
         "annual-summer-vacation": {
@@ -2467,18 +2478,18 @@ try {
           stops: [
             ["Nov 26", "Houston", "Fly in from Boston; night in Houston or Galveston"],
             ["Nov 27", "Galveston", "Board Liberty of the Seas"],
-            ["Nov 29", "Cozumel, Mexico", "In port 8:00 AM–6:00 PM"],
+            ["Nov 29", "Cozumel, Mexico", "El Cielo catamaran snorkel, lunch at Los Otates"],
             ["Nov 30", "Puerto Costa Maya, Mexico", "In port 7:00 AM–2:00 PM"],
             ["Dec 2", "Galveston → New Orleans", "Disembark; afternoon flight — French Quarter walk & featured dinner at the Gumbo Shop"],
             ["Dec 3", "New Orleans", "Café du Monde beignets, featured lunch at Dooky Chase's, Garden District walk, Frenchmen Street & Snug Harbor in the evening"],
             ["Dec 4", "New Orleans", "Morning in the Quarter; board Mariner of the Seas"],
             ["Dec 6", "Cozumel, Mexico", "In port 7:00 AM–5:00 PM"],
-            ["Dec 7", "Puerto Costa Maya, Mexico", "In port 8:00 AM–5:00 PM"],
-            ["Dec 8", "Belize City, Belize", "Tendered, 8:00 AM–5:00 PM — local buy: Marie Sharp's hot sauce"],
+            ["Dec 7", "Puerto Costa Maya, Mexico", "Beach Break with Open Bar"],
+            ["Dec 8", "Belize City, Belize", "Dark Night three-cave tubing"],
             ["Dec 11", "New Orleans", "Turn-around day — straight onto the next Mariner sailing"],
             ["Dec 13", "Cozumel, Mexico", "In port 7:00 AM–4:00 PM"],
-            ["Dec 14", "George Town, Grand Cayman", "Tendered, 10:00 AM–6:00 PM — local drink: Cayman Mama"],
-            ["Dec 15", "Falmouth, Jamaica", "In port 8:00 AM–5:00 PM — local food: Jamaican jerk"],
+            ["Dec 14", "George Town, Grand Cayman", "Snorkel excursion"],
+            ["Dec 15", "Falmouth, Jamaica", "Blue Waters beach escape"],
             ["Dec 18", "New Orleans", "Disembark; fly home to Boston"]
           ]
         },
