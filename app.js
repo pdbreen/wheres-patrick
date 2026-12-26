@@ -93,7 +93,22 @@ try {
       "Belize City": "assets/hero-belize-city.jpg",
       "George Town": "assets/hero-grand-cayman.jpg",
       "Grand Cayman": "assets/hero-grand-cayman.jpg",
-      "Falmouth": "assets/hero-falmouth.jpg"
+      "Falmouth": "assets/hero-falmouth.jpg",
+      "St Maarten": "assets/hero-st-maarten.jpg",
+      "St. Maarten": "assets/hero-st-maarten.jpg",
+      "Philipsburg": "assets/hero-st-maarten.jpg",
+      "Antigua": "assets/hero-antigua.jpg",
+      "St Kitts": "assets/hero-st-kitts.jpg",
+      "St. Kitts": "assets/hero-st-kitts.jpg",
+      "Basseterre": "assets/hero-st-kitts.jpg",
+      "St Thomas": "assets/hero-st-thomas.jpg",
+      "St. Thomas": "assets/hero-st-thomas.jpg",
+      "Charlotte Amalie": "assets/hero-st-thomas.jpg",
+      "St Lucia": "assets/hero-st-lucia.jpg",
+      "St. Lucia": "assets/hero-st-lucia.jpg",
+      "Castries": "assets/hero-st-lucia.jpg",
+      "Barbados": "assets/hero-barbados.jpg",
+      "Bridgetown": "assets/hero-barbados.jpg"
     };
     // STOP_HEROES is the same mapping keyed by CURRENT_TRIP_STOPS names
     // (defined below): heroFromStops uses it to resolve the hero PHOTO
@@ -135,7 +150,13 @@ try {
       "Roatán, Honduras": "assets/hero-roatan.jpg",
       "Belize City, Belize": "assets/hero-belize-city.jpg",
       "George Town, Grand Cayman": "assets/hero-grand-cayman.jpg",
-      "Falmouth, Jamaica": "assets/hero-falmouth.jpg"
+      "Falmouth, Jamaica": "assets/hero-falmouth.jpg",
+      "Philipsburg, St. Maarten": "assets/hero-st-maarten.jpg",
+      "St. John\u2019s, Antigua": "assets/hero-antigua.jpg",
+      "Basseterre, St. Kitts": "assets/hero-st-kitts.jpg",
+      "Charlotte Amalie, St. Thomas": "assets/hero-st-thomas.jpg",
+      "Castries, St. Lucia": "assets/hero-st-lucia.jpg",
+      "Bridgetown, Barbados": "assets/hero-barbados.jpg"
     };
     const PLAN_HEROES = {
       "Cinque Terre": "assets/hero-cinque-terre.jpg",
@@ -187,7 +208,13 @@ try {
       "assets/hero-roatan.jpg": { text: "Photo: Nosferattus, CC0 (West End, Roatán, from the air)", url: "https://commons.wikimedia.org/wiki/File:Aerial_view_of_West_End,_Roatan.jpg" },
       "assets/hero-belize-city.jpg": { text: "Photo: Haakon S. Krohn, CC BY-SA 3.0 (the Swing Bridge, Belize City)", url: "https://commons.wikimedia.org/wiki/File:Swing_Bridge_Belize_City.jpg" },
       "assets/hero-grand-cayman.jpg": { text: "Photo: Coolcaesar, CC BY 4.0 (Seven Mile Beach, Grand Cayman)", url: "https://commons.wikimedia.org/wiki/File:Seven_Mile_Beach_Facing_North.jpg" },
-      "assets/hero-falmouth.jpg": { text: "Photo: Sunnya343, CC BY-SA 4.0 (the Port of Falmouth, Jamaica)", url: "https://commons.wikimedia.org/wiki/File:Port_of_Falmouth_viewed_from_cruise_ship,_Apr_2014.jpg" }
+      "assets/hero-falmouth.jpg": { text: "Photo: Sunnya343, CC BY-SA 4.0 (the Port of Falmouth, Jamaica)", url: "https://commons.wikimedia.org/wiki/File:Port_of_Falmouth_viewed_from_cruise_ship,_Apr_2014.jpg" },
+      "assets/hero-st-maarten.jpg": { text: "Photo: Dr. Thomas Liptak, CC BY-SA 4.0 (Great Bay Beach, Philipsburg, St. Maarten)", url: "https://commons.wikimedia.org/wiki/File:St._Maarten_Philipsburg_Great_Bay_Beach.jpg" },
+      "assets/hero-antigua.jpg": { text: "Photo: Josh Dobson, CC BY 2.0 (Dickenson Bay, Antigua)", url: "https://commons.wikimedia.org/wiki/File:Dickenson_Bay_(5149395640).jpg" },
+      "assets/hero-st-kitts.jpg": { text: "Photo: Dr. Thomas Liptak, CC BY-SA 4.0 (Frigate Bay, St. Kitts)", url: "https://commons.wikimedia.org/wiki/File:St._Kitts_Basseterre_Frigate_Bay.jpg" },
+      "assets/hero-st-thomas.jpg": { text: "Photo: dbking, CC BY 2.0 (Magens Bay, St. Thomas)", url: "https://commons.wikimedia.org/wiki/File:Magens_Bay,_St._Thomas,_USVI.jpg" },
+      "assets/hero-st-lucia.jpg": { text: "Photo: DavidMPyle, CC BY 4.0 (the Pitons, St. Lucia)", url: "https://commons.wikimedia.org/wiki/File:The_Pitons,_Soufriere_district,_Saint_Lucia.jpg" },
+      "assets/hero-barbados.jpg": { text: "Photo: P. Hughes, CC BY-SA 4.0 (Carlisle Bay, Barbados)", url: "https://commons.wikimedia.org/wiki/File:Carlisle_Bay_-_Barbados.jpg" }
     };
 
     (function () {
@@ -572,14 +599,14 @@ try {
     // trip progresses — move a stop from "going" to "been" as its day
     // passes, and when the trip ends move its route into PAST_TRIP_ROUTES
     // below (all stops there render as visited) and load the next trip.
-    // At home between trips (Dec 25, 2026): the December Caribbean
+    // At home between trips (Dec 26, 2026): the December Caribbean
     // trip finished Dec 23 and its route moved into PAST_TRIP_ROUTES
     // below; the January Caribbean trip is not current until it
     // starts on Jan 2, 2027, so its stops are not loaded here. The
     // single "today" stop is home, which keeps the hero on the
     // Boston photo with its Home label.
     const CURRENT_TRIP_STOPS = [
-      { name: "Boston, Massachusetts", detail: "Fri · Dec 25 — home between trips; the next trip starts Jan 2, 2027", lat: 42.3601, lng: -71.0589, status: "today" }
+      { name: "Boston, Massachusetts", detail: "Sat · Dec 26 — home between trips; the next trip starts Jan 2, 2027", lat: 42.3601, lng: -71.0589, status: "today" }
     ];
 
     // PAST_TRIP_ROUTES: the route of every finished trip's detail page —
@@ -2369,7 +2396,7 @@ try {
             ["Apr 19", "Moorea", "Snorkel Safari (by tender)"],
             ["Apr 20", "Raiatea", "Uturoa & the Taputapuātea marae (by tender)"],
             ["Apr 26–27", "Honolulu, Hawaii", "Overnight in port — Waikiki & Diamond Head, then Pearl Harbor"],
-            ["May 3–5", "Seattle", "Hotel Theodore; Pike Place & the waterfront, then home"]
+            ["May 3–5", "Seattle", "Hotel Theodore; Pike Place chef-guided food tour (May 3) and a Mt. Rainier day tour (May 4), then home"]
           ]
         },
         "legend": {
@@ -2493,13 +2520,13 @@ try {
             ["Sep 12", "Juneau", "Self-guided downtown walk"],
             ["Sep 13", "Skagway", "Self-guided gold-rush town walk"],
             ["Sep 14", "Icy Strait Point", "Sky Peak Gondola & Hoonah town walk"],
-            ["Sep 15", "Ketchikan", "Self-guided waterfront walk"],
+            ["Sep 15", "Ketchikan", "Port day"],
             ["Sep 16", "At sea", "Day cruising"],
-            ["Sep 17–19", "Vancouver", "Two nights at the Vancouver Marriott Pinnacle Downtown between the Anthem and Serenade sailings; board Serenade of the Seas Sep 19"],
+            ["Sep 17–19", "Vancouver", "Two nights at the Vancouver Marriott Pinnacle Downtown between the Anthem and Serenade sailings — Vancouver Art Gallery, Gastown and Chinatown, a ferry over to Granville Island, and Capilano Suspension Bridge; board Serenade of the Seas Sep 19"],
             ["Sep 20", "Inside Passage", "Scenic cruising"],
             ["Sep 21", "Sitka", "Discover Fortress of the Bear"],
             ["Sep 22", "Juneau", "Third Juneau call of the trip — port day"],
-            ["Sep 23", "Ketchikan", "Evening town walk & dinner ashore"],
+            ["Sep 23", "Ketchikan", "Afternoon and evening in port"],
             ["Sep 24", "Prince Rupert, British Columbia", "Self-guided town walk; halibut & chips at Dolly's"],
             ["Sep 26", "Vancouver", "Turn-around day — straight onto the Pacific Coastal sailing, same ship"],
             ["Sep 28", "Astoria, Oregon", "Self-guided town walk; lunch at the Bowpicker"],
@@ -3356,14 +3383,14 @@ try {
         });
       }
       // ----- Year trackers: one line per year from the current year
-      // (the year of the newest dated day in the data) back to 2025.
+      // (the year of the hero date — see the anchor below) back to 2025.
       // 2025 is the floor (Patrick's rule, Dec 25, 2026, replacing the
       // old "2 most recent years" rule): it stays on the page as 2027,
       // 2028, … are added above it, and years before 2025 never show.
       // Each line gives distinct travel
       // days versus the days in that year — for the current year, the
-      // days elapsed so far (the day-of-year number of the newest dated
-      // day); for each completed earlier year, its full day count — plus
+      // days elapsed so far (the day-of-year number of the hero date);
+      // for each completed earlier year, its full day count — plus
       // the unique countries, cities and ships counted from the places
       // data. A day counts when the search index carries an entry for
       // it (a journal day or a dated framework day).
@@ -3402,6 +3429,25 @@ try {
           if (window.console) { console.warn("year trackers: search index carried no countable dates — check its entry date fields"); }
         }
         if (!latest) { return; }
+        // The current year anchors to the hero date — the "Sat Dec 26,
+        // 2026: …" lead of the hero copy, which the daily refresh
+        // rewrites — not to the newest journal day: on non-travel days
+        // the journal lags behind today (home Dec 24–26, 2026, the
+        // newest journal day was still Dec 23, which froze the
+        // denominator at 357 while the hero already said Dec 26, day
+        // 360). Fall back to the newest dated day if the hero lead
+        // ever stops carrying a parseable date, and never anchor
+        // before that day. When the hero crosses into a new year
+        // before its first travel day, that year simply gets no line
+        // yet and the year just ended renders with its full count.
+        var heroAnchor = latest;
+        var heroLead = document.querySelector(".hero-copy > div > p");
+        var hm = heroLead ? heroLead.textContent.match(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2}),\s+(\d{4})\b/) : null;
+        if (hm) {
+          var MONTH_NUM = { Jan: "01", Feb: "02", Mar: "03", Apr: "04", May: "05", Jun: "06", Jul: "07", Aug: "08", Sep: "09", Oct: "10", Nov: "11", Dec: "12" };
+          var heroISO = hm[3] + "-" + MONTH_NUM[hm[1]] + "-" + ("0" + hm[2]).slice(-2);
+          if (heroISO > heroAnchor) { heroAnchor = heroISO; }
+        }
         // One year's line as HTML, or null for a year with no travel
         // days in the data (such a year gets no line at all).
         function render(year, isCurrent) {
@@ -3416,7 +3462,7 @@ try {
           var y = parseInt(year, 10);
           var denom, span;
           if (isCurrent) {
-            var lp = latest.split("-");
+            var lp = heroAnchor.split("-");
             denom = Math.round((Date.UTC(parseInt(lp[0], 10), parseInt(lp[1], 10) - 1, parseInt(lp[2], 10)) - Date.UTC(parseInt(lp[0], 10), 0, 0)) / 86400000);
             span = " days so far this year";
           } else {
@@ -3437,7 +3483,7 @@ try {
             plural(uniq.city, " city", " cities") + " · " +
             plural(uniq.ship, " ship", " ships");
         }
-        var curYear = parseInt(latest.slice(0, 4), 10);
+        var curYear = parseInt(heroAnchor.slice(0, 4), 10);
         var lines = [];
         for (var y = curYear; y >= FIRST_YEAR; y--) {
           var html = render(String(y), y === curYear);
