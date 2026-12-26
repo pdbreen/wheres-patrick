@@ -501,6 +501,69 @@ try {
       show(HERO_FALLBACK, title, "Today", "A cruise ship at sea", null);
     })();
 
+    // ===== Crown & Anchor loyalty tracker =====
+    // The tracker's data-points attribute in index.html is the single
+    // source of truth for the point balance; everything shown — tier,
+    // next target, points to go, bar fill, ARIA values — is derived
+    // from it here, so posting new points means updating that one
+    // attribute (plus the baked no-JS fallback text beside it).
+    // Targets roll automatically and never stop at Pinnacle: below
+    // 700 the goal is Pinnacle Club itself; at 700 and beyond the
+    // goal is the next 350-point free-cruise mark — 1,050 (free
+    // cruise #2; #1 came with Pinnacle at 700), then 1,400, 1,750,
+    // and so on. The bar fills across the current stretch (0–700
+    // before Pinnacle, then each 350-point stretch), so it resets
+    // as each mark is crossed and fills toward the next one.
+    // The note line under the bar is editorial before Pinnacle (it
+    // carries the projected date), so it is only rewritten once
+    // Pinnacle is reached, when that projection is spent.
+    (function () {
+      var box = document.querySelector(".loyalty[data-points]");
+      if (!box) { return; }
+      var points = parseInt(box.getAttribute("data-points"), 10);
+      if (!isFinite(points) || points < 0) { return; }
+      var PINNACLE = 700, STEP = 350;
+      var target, segmentStart, goal;
+      if (points < PINNACLE) {
+        target = PINNACLE;
+        segmentStart = 0;
+        goal = "Pinnacle";
+      } else {
+        target = PINNACLE + STEP * (Math.floor((points - PINNACLE) / STEP) + 1);
+        segmentStart = target - STEP;
+        goal = "free cruise #" + ((target - PINNACLE) / STEP + 1);
+      }
+      function fmt(n) { return n.toLocaleString("en-US"); }
+      var head = box.querySelector(".loyalty-head strong");
+      var span = box.querySelector(".loyalty-head span");
+      var bar = box.querySelector(".loyalty-bar");
+      var fill = box.querySelector(".loyalty-fill");
+      var note = box.querySelector("p");
+      if (head) {
+        head.textContent = "Crown & Anchor — " +
+          (points >= PINNACLE ? "Pinnacle Club" : "Diamond Plus");
+      }
+      if (span) {
+        span.textContent = fmt(points) + " / " + fmt(target) + " points to " + goal;
+      }
+      if (bar) {
+        bar.setAttribute("aria-valuemin", String(segmentStart));
+        bar.setAttribute("aria-valuemax", String(target));
+        bar.setAttribute("aria-valuenow", String(points));
+        bar.setAttribute("aria-label", fmt(points) + " of " + fmt(target) +
+          " points toward " + (points < PINNACLE ? "Pinnacle Club" : goal));
+      }
+      if (fill) {
+        fill.style.width =
+          ((points - segmentStart) / (target - segmentStart) * 100).toFixed(2) + "%";
+      }
+      if (note && points >= PINNACLE) {
+        var left = target - points;
+        note.textContent = left + (left === 1 ? " point" : " points") +
+          " to go — " + goal + " at " + fmt(target) + " points.";
+      }
+    })();
+
     // ===== Trip map data =====
     // CURRENT_TRIP_STOPS is the trip currently underway, in visit order:
     // every stop of the whole trip (not just the current sailing), each
@@ -3292,12 +3355,15 @@ try {
           host.appendChild(s);
         });
       }
-      // ----- Year trackers: always exactly two lines — the current year
-      // (the year of the newest dated day in the data) and the year
-      // before it, never older years. Each line gives distinct travel
+      // ----- Year trackers: one line per year from the current year
+      // (the year of the newest dated day in the data) back to 2025.
+      // 2025 is the floor (Patrick's rule, Dec 25, 2026, replacing the
+      // old "2 most recent years" rule): it stays on the page as 2027,
+      // 2028, … are added above it, and years before 2025 never show.
+      // Each line gives distinct travel
       // days versus the days in that year — for the current year, the
       // days elapsed so far (the day-of-year number of the newest dated
-      // day); for the completed prior year, its full day count — plus
+      // day); for each completed earlier year, its full day count — plus
       // the unique countries, cities and ships counted from the places
       // data. A day counts when the search index carries an entry for
       // it (a journal day or a dated framework day).
@@ -3316,9 +3382,10 @@ try {
       // yields no countable day at all, that is a data-shape failure:
       // warn loudly instead of leaving a stale line looking current.
       function renderYearTrackers(data) {
+        var FIRST_YEAR = 2025;
         var el = document.getElementById("year-tracker");
-        var elPrior = document.getElementById("year-tracker-prior");
-        if (!el) { return; }
+        var container = document.getElementById("year-trackers") || (el && el.parentNode);
+        if (!container) { return; }
         var seen = {}, latest = null, indexDays = 0;
         function add(iso) {
           if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) { return; }
@@ -3335,8 +3402,9 @@ try {
           if (window.console) { console.warn("year trackers: search index carried no countable dates — check its entry date fields"); }
         }
         if (!latest) { return; }
-        function render(target, year, isCurrent) {
-          if (!target) { return; }
+        // One year's line as HTML, or null for a year with no travel
+        // days in the data (such a year gets no line at all).
+        function render(year, isCurrent) {
           var count = 0, yearLatest = null, k;
           for (k in seen) {
             if (k.slice(0, 4) === year) {
@@ -3344,7 +3412,7 @@ try {
               if (!yearLatest || k > yearLatest) { yearLatest = k; }
             }
           }
-          if (!count || !yearLatest) { target.hidden = true; return; }
+          if (!count || !yearLatest) { return null; }
           var y = parseInt(year, 10);
           var denom, span;
           if (isCurrent) {
@@ -3363,15 +3431,28 @@ try {
             var inYear = INDEX[k].days.some(function (ref) { return ref.d && ref.d.slice(0, 4) === year; });
             if (inYear) { uniq[kind]++; }
           }
-          target.innerHTML = "<strong>" + year + ":</strong> " + count + " travel days of " + denom +
+          return "<strong>" + year + ":</strong> " + count + " travel days of " + denom +
             span + " · <strong>" + pct + "%</strong> of the year traveling · " +
             plural(uniq.country, " country", " countries") + " · " +
             plural(uniq.city, " city", " cities") + " · " +
             plural(uniq.ship, " ship", " ships");
         }
-        var curYear = latest.slice(0, 4);
-        render(el, curYear, true);
-        render(elPrior, String(parseInt(curYear, 10) - 1), false);
+        var curYear = parseInt(latest.slice(0, 4), 10);
+        var lines = [];
+        for (var y = curYear; y >= FIRST_YEAR; y--) {
+          var html = render(String(y), y === curYear);
+          if (html) { lines.push({ year: y, html: html }); }
+        }
+        if (!lines.length) { return; }
+        // Rebuild the container with one line per year, newest first.
+        // The first two lines keep the long-standing ids; any older
+        // year's line is id'd by its year.
+        container.innerHTML = lines.map(function (line, i) {
+          var id = i === 0 ? "year-tracker"
+            : i === 1 ? "year-tracker-prior"
+            : "year-tracker-" + line.year;
+          return '<p class="year-tracker" id="' + id + '">' + line.html + "</p>";
+        }).join("\n");
       }
 
       // ----- Deriving the place records from the entries -----
