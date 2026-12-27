@@ -599,14 +599,14 @@ try {
     // trip progresses — move a stop from "going" to "been" as its day
     // passes, and when the trip ends move its route into PAST_TRIP_ROUTES
     // below (all stops there render as visited) and load the next trip.
-    // At home between trips (Dec 26, 2026): the December Caribbean
+    // At home between trips (Dec 27, 2026): the December Caribbean
     // trip finished Dec 23 and its route moved into PAST_TRIP_ROUTES
     // below; the January Caribbean trip is not current until it
     // starts on Jan 2, 2027, so its stops are not loaded here. The
     // single "today" stop is home, which keeps the hero on the
     // Boston photo with its Home label.
     const CURRENT_TRIP_STOPS = [
-      { name: "Boston, Massachusetts", detail: "Sat · Dec 26 — home between trips; the next trip starts Jan 2, 2027", lat: 42.3601, lng: -71.0589, status: "today" }
+      { name: "Boston, Massachusetts", detail: "Sun · Dec 27 — home between trips; the next trip starts Jan 2, 2027", lat: 42.3601, lng: -71.0589, status: "today" }
     ];
 
     // PAST_TRIP_ROUTES: the route of every finished trip's detail page —
@@ -2520,12 +2520,12 @@ try {
             ["Sep 12", "Juneau", "Self-guided downtown walk"],
             ["Sep 13", "Skagway", "Self-guided gold-rush town walk"],
             ["Sep 14", "Icy Strait Point", "Sky Peak Gondola & Hoonah town walk"],
-            ["Sep 15", "Ketchikan", "Port day"],
+            ["Sep 15", "Ketchikan", "Self-guided brew pub crawl"],
             ["Sep 16", "At sea", "Day cruising"],
             ["Sep 17–19", "Vancouver", "Two nights at the Vancouver Marriott Pinnacle Downtown between the Anthem and Serenade sailings — Vancouver Art Gallery, Gastown and Chinatown, a ferry over to Granville Island, and Capilano Suspension Bridge; board Serenade of the Seas Sep 19"],
             ["Sep 20", "Inside Passage", "Scenic cruising"],
             ["Sep 21", "Sitka", "Discover Fortress of the Bear"],
-            ["Sep 22", "Juneau", "Third Juneau call of the trip — port day"],
+            ["Sep 22", "Juneau", "Self-guided brew pub crawl, king crab dinner to finish"],
             ["Sep 23", "Ketchikan", "Afternoon and evening in port"],
             ["Sep 24", "Prince Rupert, British Columbia", "Self-guided town walk; halibut & chips at Dolly's"],
             ["Sep 26", "Vancouver", "Turn-around day — straight onto the Pacific Coastal sailing, same ship"],
@@ -2533,7 +2533,7 @@ try {
             ["Sep 30–Oct 1", "San Francisco", "Two-day self-guided city walk"],
             ["Oct 3–6", "San Diego", "Old Town, Balboa Park, Cabrillo, the USS Midway & Coronado"],
             ["Oct 7", "San Diego", "Board Serenade of the Seas for the Panama Canal sailing"],
-            ["Oct 10", "Puerto Vallarta, Mexico", "Self-guided Malecón & Zona Romántica day"],
+            ["Oct 10", "Puerto Vallarta, Mexico", "All-Inclusive Beach Resort Escape"],
             ["Oct 13", "Puerto Quetzal, Guatemala", "Port day"],
             ["Oct 15", "Puntarenas, Costa Rica", "Forest Skywalks & Tarcoles River eco-cruise"],
             ["Oct 17", "Panama Canal", "Full-day transit through the locks"],
@@ -2544,13 +2544,14 @@ try {
             ["Oct 26", "Philipsburg, St Maarten", "Boardwalk & Great Bay Beach day"],
             ["Oct 27", "Charlotte Amalie, St Thomas", "Blackbeard's Castle & the 99 Steps, or Magens Bay for beach time"],
             ["Oct 29", "Perfect Day at CocoCay", "Hideaway Beach day pass"],
-            ["Oct 30–31", "Miami → Barcelona", "Disembark Hero of the Seas; overnight Iberia flight to Barcelona; night at the H10 Racó del Pi"],
+            ["Oct 30", "Miami → Barcelona", "Disembark Hero of the Seas; overnight Iberia flight to Barcelona"],
+            ["Oct 31", "Barcelona, Spain", "Gothic Quarter afternoon — Santa Maria del Pi, Plaça Sant Felip Neri, Cathedral cloister, La Rambla; La Castanyada chestnuts and panellets; night at H10 Racó del Pi"],
             ["Nov 1", "Barcelona, Spain", "Board Explorer of the Seas for the transatlantic crossing"],
             ["Nov 2", "Palma de Mallorca, Spain", "Cathedral & old town walk"],
             ["Nov 3", "Alicante, Spain", "Santa Bárbara Castle & old town walk"],
             ["Nov 4", "Cartagena, Spain", "Roman sights & a café asiático"],
             ["Nov 5", "Málaga, Spain", "Port day"],
-            ["Nov 6", "Tangier, Morocco", "Best of Tangier ship tour"],
+            ["Nov 6", "Tangier, Morocco", "The Best of Tangier excursion — Cape Spartel, the kasbah and the medina"],
             ["Nov 7–14", "At sea", "Transatlantic crossing"],
             ["Nov 15", "Ft Lauderdale, Florida", "Disembark; Delta nonstop home to Boston"]
           ]
@@ -2571,7 +2572,7 @@ try {
             ["Nov 29", "Cozumel, Mexico", "El Cielo catamaran snorkel, lunch at Los Otates"],
             ["Nov 30", "Puerto Costa Maya, Mexico", "In port 7:00 AM–2:00 PM"],
             ["Dec 2", "Galveston → New Orleans", "Disembark; afternoon flight — French Quarter walk & featured dinner at the Gumbo Shop"],
-            ["Dec 3", "New Orleans", "Café du Monde beignets, featured lunch at Dooky Chase's, Garden District walk, Frenchmen Street & Snug Harbor in the evening"],
+            ["Dec 3", "New Orleans", "Parkway Bakery roast beef po'boy lunch, City Park afternoon, Snug Harbor in the evening"],
             ["Dec 4", "New Orleans", "Morning in the Quarter; board Mariner of the Seas"],
             ["Dec 6", "Cozumel, Mexico", "In port 7:00 AM–5:00 PM"],
             ["Dec 7", "Puerto Costa Maya, Mexico", "Beach Break with Open Bar"],
@@ -2625,7 +2626,7 @@ try {
           title: "Japan",
           range: "March 3 – May 1, 2028 · 59 days",
           bookings: [
-            "Positioning: Los Angeles touring weekend (Mar 3–6), then Navigator of the Seas, 4nt Ensenada getaway from Los Angeles (Mar 6–10)",
+            "Los Angeles touring (Mar 3–5: Getty Center, Santa Monica/Venice, Griffith Observatory, Hollywood, downtown), then Navigator of the Seas, Ensenada Getaway from Los Angeles (San Pedro) (Mar 6–10)",
             "A night in Los Angeles (Mar 10), then fly to Shanghai arriving Mar 12; 3 nights in Shanghai before boarding",
             "Spectrum of the Seas, 8nt Shanghai → Yokohama — Ocean View with Large Balcony",
             "Tokyo, 5 nights (Mar 23–28) and Kyoto, 4 nights (Mar 28–Apr 1) — peak cherry-blossom season",
@@ -2634,9 +2635,10 @@ try {
             "Seattle, 2 nights after disembarking (Apr 29–May 1); fly home May 1"
           ],
           stops: [
-            ["Mar 3–5", "Los Angeles", "Touring weekend"],
-            ["Mar 6–10", "Navigator of the Seas", "4nt Ensenada getaway from Los Angeles"],
+            ["Mar 3–5", "Los Angeles", "Getty Center, Santa Monica/Venice, Griffith Observatory, Hollywood and downtown"],
+            ["Mar 6–10", "Navigator of the Seas", "Ensenada Getaway from Los Angeles (San Pedro)"],
             ["Mar 10", "Los Angeles", "Night in Los Angeles before flying to Shanghai"],
+            ["Mar 11", "Los Angeles → Shanghai", "Flight to Shanghai, arriving Mar 12"],
             ["Mar 12–14", "Shanghai", "Yu Garden, the Bund & Shanghai Tower"],
             ["Mar 17", "Kumamoto (Yatsushiro)", "Port day"],
             ["Mar 18", "Kagoshima", "Port day"],
