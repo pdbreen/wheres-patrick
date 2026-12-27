@@ -893,8 +893,8 @@ try {
     // one entry per place — gives the "still to come" pins (number
     // = upcoming trips stopping there, popup names the next one).
     // A place in both sets wears the visited pin with an orange
-    // halo. Favorites (the placeMeta "fav" flags — the same three
-    // the place counters flag: Trieste, Kotor, Roseau) get a larger
+    // halo. Favorites (the placeMeta "fav" flags — the same four
+    // the place counters flag: Trieste, Kotor, Roseau, Lisbon) get a larger
     // gold star pin instead of a number. Sea days get no pin.
     // Nearby places cluster into a counting pin until the zoom
     // separates them. When a future trip is booked into the journal
