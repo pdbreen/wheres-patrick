@@ -599,14 +599,14 @@ try {
     // trip progresses — move a stop from "going" to "been" as its day
     // passes, and when the trip ends move its route into PAST_TRIP_ROUTES
     // below (all stops there render as visited) and load the next trip.
-    // At home between trips (Dec 28, 2026): the December Caribbean
+    // At home between trips (Dec 29, 2026): the December Caribbean
     // trip finished Dec 23 and its route moved into PAST_TRIP_ROUTES
     // below; the January Caribbean trip is not current until it
     // starts on Jan 2, 2027, so its stops are not loaded here. The
     // single "today" stop is home, which keeps the hero on the
     // Boston photo with its Home label.
     const CURRENT_TRIP_STOPS = [
-      { name: "Boston, Massachusetts", detail: "Mon · Dec 28 — home between trips; the next trip starts Jan 2, 2027", lat: 42.3601, lng: -71.0589, status: "today" }
+      { name: "Boston, Massachusetts", detail: "Tue · Dec 29 — home between trips; the next trip starts Jan 2, 2027", lat: 42.3601, lng: -71.0589, status: "today" }
     ];
 
     // PAST_TRIP_ROUTES: the route of every finished trip's detail page —
@@ -2574,11 +2574,11 @@ try {
             ["Dec 2", "Galveston → New Orleans", "Disembark; afternoon flight — French Quarter walk & featured dinner at the Gumbo Shop"],
             ["Dec 3", "New Orleans", "Parkway Bakery roast beef po'boy lunch, City Park afternoon, Snug Harbor in the evening"],
             ["Dec 4", "New Orleans", "Morning in the Quarter; board Mariner of the Seas"],
-            ["Dec 6", "Cozumel, Mexico", "In port 7:00 AM–5:00 PM"],
+            ["Dec 6", "Cozumel, Mexico", "Chankanaab Day Pass and Manatee Encounter"],
             ["Dec 7", "Puerto Costa Maya, Mexico", "Beach Break with Open Bar"],
             ["Dec 8", "Belize City, Belize", "Dark Night three-cave tubing"],
             ["Dec 11", "New Orleans", "Turn-around day — straight onto the next Mariner sailing"],
-            ["Dec 13", "Cozumel, Mexico", "In port 7:00 AM–4:00 PM"],
+            ["Dec 13", "Cozumel, Mexico", "Seven Divine Pairings — Mole & Mezcal"],
             ["Dec 14", "George Town, Grand Cayman", "Snorkel excursion"],
             ["Dec 15", "Falmouth, Jamaica", "Blue Waters beach escape"],
             ["Dec 18", "New Orleans", "Disembark; fly home to Boston"]
