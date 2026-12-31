@@ -599,14 +599,14 @@ try {
     // trip progresses — move a stop from "going" to "been" as its day
     // passes, and when the trip ends move its route into PAST_TRIP_ROUTES
     // below (all stops there render as visited) and load the next trip.
-    // At home between trips (Dec 30, 2026): the December Caribbean
+    // At home between trips (Dec 31, 2026): the December Caribbean
     // trip finished Dec 23 and its route moved into PAST_TRIP_ROUTES
     // below; the January Caribbean trip is not current until it
     // starts on Jan 2, 2027, so its stops are not loaded here. The
     // single "today" stop is home, which keeps the hero on the
     // Boston photo with its Home label.
     const CURRENT_TRIP_STOPS = [
-      { name: "Boston, Massachusetts", detail: "Wed · Dec 30 — home between trips; the next trip starts Jan 2, 2027", lat: 42.3601, lng: -71.0589, status: "today" }
+      { name: "Boston, Massachusetts", detail: "Thu · Dec 31 — home between trips; the next trip starts Jan 2, 2027", lat: 42.3601, lng: -71.0589, status: "today" }
     ];
 
     // PAST_TRIP_ROUTES: the route of every finished trip's detail page —
