@@ -65,6 +65,7 @@ try {
       "Perfect Day at CocoCay": "assets/hero-cococay.jpg",
       "Nassau": "assets/hero-nassau.jpg",
       "Cape Liberty": "assets/hero-cape-liberty.jpg",
+      "Newark": "assets/hero-newark.jpg",
       "Seattle": "assets/hero-seattle.jpg",
       "Redmond": "assets/hero-redmond.jpg",
       "Fort Lauderdale": "assets/hero-fort-lauderdale.jpg",
@@ -128,6 +129,7 @@ try {
       "Perfect Day at CocoCay, Bahamas": "assets/hero-cococay.jpg",
       "Nassau, Bahamas": "assets/hero-nassau.jpg",
       "Cape Liberty (Bayonne), New Jersey": "assets/hero-cape-liberty.jpg",
+      "Newark, New Jersey": "assets/hero-newark.jpg",
       "Seattle, Washington": "assets/hero-seattle.jpg",
       "Redmond, Washington": "assets/hero-redmond.jpg",
       "Ft Lauderdale, Florida": "assets/hero-fort-lauderdale.jpg",
@@ -189,6 +191,7 @@ try {
       "assets/hero-cococay.jpg": { text: "Photo: Adam Hendel / Royal Caribbean — Perfect Day at CocoCay from the air", url: "https://sailawaze.com/utopia-of-the-seas-review/", label: "Sailawaze" },
       "assets/hero-nassau.jpg": { text: "Photo: Nassau harbour, with Paradise Island and Atlantis beyond", url: "https://blog.asaptickets.com/popular-spring-break-destinations-2024/", label: "ASAP Tickets blog" },
       "assets/hero-cape-liberty.jpg": { text: "Photo: JMcgo1979, public domain — Freedom of the Seas at Cape Liberty on her christening day, May 11, 2006", url: "https://commons.wikimedia.org/wiki/File:Freedom_of_the_Seas.JPG" },
+      "assets/hero-newark.jpg": { text: "Photo: King of Hearts, CC BY-SA 4.0 (the Newark skyline across the Passaic River, cropped)", url: "https://commons.wikimedia.org/wiki/File:Newark_banner.jpg" },
       "assets/hero-seattle.jpg": { text: "Photo: SounderBruce, CC BY-SA 4.0 — the Space Needle and downtown Seattle from Kerry Park", url: "https://commons.wikimedia.org/wiki/File:Seattle_skyline_from_Kerry_Park,_Sept._2018.jpg" },
       "assets/hero-redmond.jpg": { text: "Photo: Spicypepper999, CC0 — downtown Redmond from the air", url: "https://commons.wikimedia.org/wiki/File:Redmond_aerial,_April_2023.png" },
       "assets/hero-fort-lauderdale.jpg": { text: "Photo: formulanone, CC BY-SA 2.0", url: "https://commons.wikimedia.org/wiki/File:Fort_Lauderdale_Beach_Aerial_(34477278135).jpg" },
@@ -599,14 +602,25 @@ try {
     // trip progresses — move a stop from "going" to "been" as its day
     // passes, and when the trip ends move its route into PAST_TRIP_ROUTES
     // below (all stops there render as visited) and load the next trip.
-    // At home between trips (Dec 31, 2026): the December Caribbean
-    // trip finished Dec 23 and its route moved into PAST_TRIP_ROUTES
-    // below; the January Caribbean trip is not current until it
-    // starts on Jan 2, 2027, so its stops are not loaded here. The
-    // single "today" stop is home, which keeps the hero on the
-    // Boston photo with its Home label.
+    // The January Caribbean trip (Jan 2–25, 2027) is current: it
+    // started today, Sat Jan 2, with the flight to New Jersey and a
+    // night near Newark before boarding Odyssey of the Seas at Cape
+    // Liberty tomorrow for two back-to-back sailings — Eastern
+    // Caribbean (Jan 3–14), then Southern Caribbean (Jan 14–25).
     const CURRENT_TRIP_STOPS = [
-      { name: "Boston, Massachusetts", detail: "Thu · Dec 31 — home between trips; the next trip starts Jan 2, 2027", lat: 42.3601, lng: -71.0589, status: "today" }
+      { name: "Newark, New Jersey", detail: "Sat · Jan 2 — fly to New Jersey, overnight near Newark", lat: 40.7357, lng: -74.1724, status: "today" },
+      { name: "Cape Liberty (Bayonne), New Jersey", detail: "Sun · Jan 3 — board Odyssey of the Seas", lat: 40.665, lng: -74.113, status: "going" },
+      { name: "Philipsburg, St. Maarten", detail: "Thu · Jan 7 — self-guided Philipsburg day", lat: 18.0237, lng: -63.0458, status: "going" },
+      { name: "St. John’s, Antigua", detail: "Fri · Jan 8 — beach transfer by boat", lat: 17.1274, lng: -61.8468, status: "going" },
+      { name: "Basseterre, St. Kitts", detail: "Sat · Jan 9", lat: 17.3026, lng: -62.7177, status: "going" },
+      { name: "Charlotte Amalie, St. Thomas", detail: "Sun · Jan 10", lat: 18.3419, lng: -64.9307, status: "going" },
+      { name: "Cape Liberty (Bayonne), New Jersey", detail: "Thu · Jan 14 — turnaround day, second sailing boards", lat: 40.665, lng: -74.113, status: "going" },
+      { name: "Philipsburg, St. Maarten", detail: "Mon · Jan 18", lat: 18.0237, lng: -63.0458, status: "going" },
+      { name: "Castries, St. Lucia", detail: "Tue · Jan 19", lat: 14.0167, lng: -60.9833, status: "going" },
+      { name: "Bridgetown, Barbados", detail: "Wed · Jan 20", lat: 13.1132, lng: -59.5988, status: "going" },
+      { name: "Basseterre, St. Kitts", detail: "Thu · Jan 21", lat: 17.3026, lng: -62.7177, status: "going" },
+      { name: "Cape Liberty (Bayonne), New Jersey", detail: "Mon · Jan 25 — disembark Odyssey of the Seas", lat: 40.665, lng: -74.113, status: "going" },
+      { name: "Boston, Massachusetts", detail: "Mon · Jan 25 — fly home to Boston", lat: 42.3601, lng: -71.0589, status: "going" }
     ];
 
     // PAST_TRIP_ROUTES: the route of every finished trip's detail page —
@@ -906,6 +920,7 @@ try {
     // the index; without one it is reported in the console and
     // left unpinned rather than guessed at.
     var WORLD_TRIP_LABELS = {
+      "january-caribbean-jan-2027": ["Eastern & Southern Caribbean · Jan 2027", "2027-01-25"],
       "december-caribbean-nov-dec-2026": ["Caribbean · Nov–Dec 2026", "2026-12-23"],
       "spain-transatlantic-jul-aug-2026": ["Spain & Transatlantic · Jul–Aug 2026", "2026-08-29"],
       "cape-cod-jul-2026": ["Annual Summer Vacation 2026 · Jul 2026", "2026-07-18"],
@@ -1072,12 +1087,14 @@ try {
       "basseterre-st-kitts": ["Basseterre, St. Kitts", 17.3026, -62.7177],
       "bimini": ["Bimini, Bahamas", 25.7275, -79.2976],
       "boston": ["Boston, Massachusetts", 42.3601, -71.0589],
+      "bridgetown-barbados": ["Bridgetown, Barbados", 13.1132, -59.5988],
       "burano": ["Burano, Italy", 45.4872, 12.4165],
       "cape-canaveral": ["Cape Canaveral, Florida", 28.3847, -80.6044],
       "bayonne": ["Cape Liberty (Bayonne), New Jersey", 40.665, -74.113],
       "capri": ["Capri, Italy", 40.5501, 14.2417],
       "cartagena": ["Cartagena, Spain", 37.6257, -0.9966],
       "cassis": ["Cassis, France", 43.2142, 5.543],
+      "castries-st-lucia": ["Castries, St. Lucia", 14.0167, -60.9833],
       "charleston": ["Charleston, South Carolina", 32.7765, -79.9311],
       "charlotte-amalie-st-thomas": ["Charlotte Amalie, St. Thomas", 18.3419, -64.9307],
       "charlottetown": ["Charlottetown, Prince Edward Island, Canada", 46.2382, -63.1311],
@@ -1223,10 +1240,10 @@ try {
       // entries group under "view-main", exactly as the counters
       // group them) and count one visit per unbroken run of
       // consecutive days within a trip.
-      // At home between trips: no current trip (the December
-      // Caribbean finished Dec 23, 2026), so its entries group
-      // under their own trip id like every past trip.
-      var WORLD_CURRENT_TRIP = "";
+      // The January Caribbean trip is current (started Jan 2,
+      // 2027); its entries group under "view-main" like the place
+      // counters group the current trip's days.
+      var WORLD_CURRENT_TRIP = "january-caribbean-jan-2027";
       var dataReady = false, dataTimer = null;
       function isoDayNum(iso) {
         var p = String(iso || "").split("-");
